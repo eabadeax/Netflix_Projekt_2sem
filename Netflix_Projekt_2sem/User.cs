@@ -1,4 +1,5 @@
-﻿namespace Netflix_Projekt_2sem
+﻿
+namespace Netflix_Projekt_2sem
 {
     public class User
     {
@@ -12,6 +13,10 @@
 
         public bool isAdmin { get; set; }
 
+        public User()
+        {
+        }
+
         public User(int userId, string email, string username, string passwordHash, bool isAdmin)
         {
             UserId = userId;
@@ -20,5 +25,5 @@
             PasswordHash = passwordHash;
             this.isAdmin = isAdmin;
         }
-    } 
+    }
 }

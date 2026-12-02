@@ -5,5 +5,9 @@
         public int TagId { get; set; }
 
         public string Name { get; set; }
+
+        public int SeriesId { get; set; }
+
+        public Series Series { get; set; }
     }
 }

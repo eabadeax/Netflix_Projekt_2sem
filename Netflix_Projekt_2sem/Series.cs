@@ -9,7 +9,7 @@ namespace Netflix_Projekt_2sem
 
         public string Description { get; set; }
 
-        public int ReleaseYear { get; set; }
+        public DateTime ReleaseYear { get; set; }
 
         //tilføjet startværdier til listerne
         public List<Tag> Tags { get; set; } = new List<Tag>();
@@ -22,7 +22,7 @@ namespace Netflix_Projekt_2sem
         }
 
         // oprindelige constructor
-        public Series(int seriesId, string title, string description, int releaseYear, List<Tag> tags, List<Season> seasons)
+        public Series(int seriesId, string title, string description, DateTime releaseYear, List<Tag> tags, List<Season> seasons)
         {
             SeriesId = seriesId;
             Title = title;
