@@ -57,6 +57,10 @@ namespace Netflix_Projekt_2sem.Data
             modelBuilder.Entity<Series>()
                 .Property(s => s.Description).HasColumnName("Description");
 
+            modelBuilder.Entity<Series>()
+                .Property(s => s.ReleaseYear)
+                .HasColumnType("date");
+
             modelBuilder.Entity<Episode>()
                 .Property(e => e.Title).HasColumnName("EpisodeName");
 
@@ -101,6 +105,7 @@ namespace Netflix_Projekt_2sem.Data
             // IsAdmin har standardværdien false
             modelBuilder.Entity<User>()
                 .Property(u => u.isAdmin)
+                .HasColumnName("IsAdmin")
                 .HasDefaultValue(false);
 
             modelBuilder.Entity<Episode>()
