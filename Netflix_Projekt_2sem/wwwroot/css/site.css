@@ -29,3 +29,168 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+
+body {
+  background-color: #141414;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.hero-section {
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  padding: 50px;
+  margin-bottom: 40px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #000000, #351313);
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.hero-label {
+  color: #e50914;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.hero-section h1 {
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.hero-section p {
+  color: #cccccc;
+  font-size: 17px;
+}
+
+
+.main-button {
+  display: inline-block;
+  background-color: #e50914;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 5px;
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+.main-button:hover {
+  background-color: #b20710;
+  color: white;
+}
+
+
+.series-section {
+  margin: 45px 0;
+}
+
+.series-section h2 {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.section-description {
+  color: #aaaaaa;
+  margin-bottom: 20px;
+}
+
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+
+.series-card {
+  background-color: #222222;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.series-card:hover {
+  transform: scale(1.04);
+}
+
+
+.poster {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+}
+
+.poster-red {
+  background: linear-gradient(135deg, #661111, #c0392b);
+}
+
+.poster-purple {
+  background: linear-gradient(135deg, #24133d, #7544a5);
+}
+
+.poster-blue {
+  background: linear-gradient(135deg, #102b46, #2874a6);
+}
+
+.poster-green {
+  background: linear-gradient(135deg, #123b2b, #27845c);
+}
+
+
+.series-info {
+  padding: 12px;
+}
+
+.series-info h3 {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.series-info p {
+  color: #aaaaaa;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+
+.genre-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.genre-button {
+  background-color: #333333;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.genre-button:hover {
+  background-color: #e50914;
+  color: white;
+}
+
+/* til mobil*/
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding: 25px;
+    min-height: 300px;
+  }
+
+  .hero-section h1 {
+    font-size: 30px;
+  }
+
+  .poster {
+    height: 180px;
+  }
+}

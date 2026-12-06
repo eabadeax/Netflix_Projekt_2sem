@@ -1,10 +1,141 @@
-﻿@page
+﻿
+@page
 @model IndexModel
+
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Forside";
+
+    // Eksempeldata til forsiden.
+    // Senere kan vi hente serierne fra SQL-databasen.
+
+    var popularSeries = new[]
+    {
+        new { Title = "Stranger Things", Genre = "Sci-fi", Year = 2025, Color = "poster-red" },
+        new { Title = "Wednesday", Genre = "Mysterie", Year = 2025,  Color = "poster-purple" },
+        new { Title = "The Witcher", Genre = "Fantasy", Year = 2025, Color = "poster-blue" },
+        new { Title = "Squid Game", Genre = "Thriller", Year = 2025, Color = "poster-green" }
+    };
+
+    var newSeries = new[]
+    {
+        new { Title = "The Night Agent", Genre = "Action", Year = 2026, Color = "poster-blue" },
+        new { Title = "Dark Matter", Genre = "Sci-fi", Year = 2026, Color = "poster-purple" },
+        new { Title = "The Recruit", Genre = "Drama", Year = 2026, Color = "poster-red" }
+    };
+
+    var recentlyAdded = new[]
+    {
+        new { Title = "Breaking Bad", Genre = "Drama", Year = 2025,  Color = "poster-green" },
+        new { Title = "Lucifer", Genre = "Fantasy", Year = 2025, Color = "poster-red" },
+        new { Title = "You", Genre = "Thriller", Year = 2025,  Color = "poster-purple" }
+    };
+
+    var genres = new[]
+    {
+        "Action", "Drama", "Comedy", "Fantasy",
+        "Horror", "Mystry", "Romantic", "Sci-fi"
+    };
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Velkomstsektion -->
+<section class="hero-section">
+    <div class="hero-content">
+        <p class="hero-label">DIT UNIVERS AF SERIER</p>
+
+        <h1>Find din næste yndlingsserie</h1>
+
+        <p>
+            Få overblik over populære serier, nye udgivelser
+            og dine yndlingsgenrer på ét sted.
+        </p>
+
+        <a href="#popular" class="main-button">
+            Udforsk serier
+        </a>
+    </div>
+</section>
+
+<!-- Populære serier -->
+<section class="series-section" id="popular">
+    <h2>Populære serier</h2>
+    <p class="section-description">
+        Serier, som er populære blandt brugerne.
+    </p>
+
+    <div class="series-grid">
+        @foreach (var series in popularSeries)
+        {
+            <div class="series-card">
+                <div class="poster @series.Color">
+                </div>
+
+                <div class="series-info">
+                    <h3>@series.Title</h3>
+                    <p>@series.Genre · @series.Year</p>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Nye serier -->
+<section class="series-section">
+    <h2>Nye serier</h2>
+    <p class="section-description">
+        Se nogle af de nyeste serier.
+    </p>
+
+    <div class="series-grid">
+        @foreach (var series in newSeries)
+        {
+            <div class="series-card">
+                <div class="poster @series.Color">
+                </div>
+
+                <div class="series-info">
+                    <h3>@series.Title</h3>
+                    <p>@series.Genre · @series.Year</p>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Senest tilføjede serier -->
+<section class="series-section">
+    <h2>Senest tilføjet</h2>
+    <p class="section-description">
+        Serier, der for nylig er blevet tilføjet til hjemmesiden.
+    </p>
+
+    <div class="series-grid">
+        @foreach (var series in recentlyAdded)
+        {
+            <div class="series-card">
+                <div class="poster @series.Color">
+                    
+                </div>
+
+                <div class="series-info">
+                    <h3>@series.Title</h3>
+                    <p>@series.Genre · @series.Year</p>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Genrer -->
+<section class="series-section genre-section">
+    <h2>Udforsk efter genre</h2>
+    <p class="section-description">
+        Find serier inden for dine foretrukne genrer.
+    </p>
+
+    <div class="genre-list">
+        @foreach (var genre in genres)
+        {
+            <a href="#" class="genre-button">@genre</a>
+        }
+    </div>
+</section>

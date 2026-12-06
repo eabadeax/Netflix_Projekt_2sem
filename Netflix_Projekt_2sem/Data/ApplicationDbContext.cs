@@ -1,6 +1,5 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
-using Netflix_Projekt_2sem;
 
 namespace Netflix_Projekt_2sem.Data
 {

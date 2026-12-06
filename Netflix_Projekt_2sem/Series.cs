@@ -10,7 +10,9 @@ namespace Netflix_Projekt_2sem
         public string Description { get; set; }
 
         public DateTime ReleaseYear { get; set; }
-
+        
+        public string? Image { get; set; }
+        
         //tilføjet startværdier til listerne
         public List<Tag> Tags { get; set; } = new List<Tag>();
 
@@ -30,6 +32,7 @@ namespace Netflix_Projekt_2sem
             ReleaseYear = releaseYear;
             Tags = tags;
             Seasons = seasons;
+            
         }
     }
 }
