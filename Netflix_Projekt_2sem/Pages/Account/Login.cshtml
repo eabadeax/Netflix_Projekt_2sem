@@ -1,0 +1,31 @@
+﻿@page "/Login"
+@model Netflix_Projekt_2sem.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div>
+    <h1>Login</h1>
+    <p>Log ind på din konto.</p>
+
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="login-field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="Email" placeholder="Indtast e-mail" novalidate>
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+   
+        <div class="login-field">
+            <label for="password">Adgangskode</label>
+            <input type="password" id="password" name="Password" placeholder="Indtast adgangskode">
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Log ind</button>
+    </form>
+
+    <p>Har du ikke en konto?</p> <a class="btn btn-success" asp-area="" asp-page="/Account/Register">Opret dig her</a>
+
+</div>

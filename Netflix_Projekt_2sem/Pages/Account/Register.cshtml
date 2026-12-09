@@ -1,0 +1,40 @@
+@page "/Register"
+@model Netflix_Projekt_2sem.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Registrering";
+}
+
+<div>
+    <h1>Opret konto</h1>
+
+    <form method="post">
+        <div class="login-field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="Email" placeholder="Indtast e-mail" novalidate>
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="login-field">
+            <label for="username">Brugernavn</label>
+            <input type="text" id="username" name="Username" placeholder="Indtast brugernavn">
+            <span asp-validation-for="Username" class="text-danger"></span>
+
+        </div>
+   
+        <div class="login-field">
+            <label for="password">Adgangskode</label>
+            <input type="password" id="password" name="Password" placeholder="Indtast adgangskode">
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="login-field">
+            <label for="confirmPassword">Bekræft adgangskode</label>
+            <input type="password" id="confirmPassword" name="ConfirmPassword" placeholder="Gentag adgangskode">
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Opret konto</button>
+    </form>
+
+    <p>Har du allerede en konto?</p> <a class="btn btn-success" asp-area="" asp-page="/Account/Login">Login</a>
+</div>
