@@ -1,0 +1,42 @@
+﻿
+@page
+@model Netflix_Projekt_2sem.Pages.Seasons.CreateModel
+
+@{
+    ViewData["Title"] = "Opret sæson";
+}
+
+<h1>Opret sæson</h1>
+
+<!-- Formular til oprettelse af en sæson -->
+<form method="post">
+
+    <!-- Viser hvilken serie sæsonen tilhører -->
+    <div class="mb-3">
+        <label class="form-label">Serie</label>
+        <select asp-for="Season.SeriesId" class="form-select"
+                asp-items="Model.SeriesOptions">
+            <option value="">Vælg en serie</option>
+        </select>
+    </div>
+
+    <!-- Indtast sæsonens nummer -->
+    <div class="mb-3">
+        <label asp-for="Season.SeasonNumber" class="form-label">
+            Sæsonnummer
+        </label>
+        <input asp-for="Season.SeasonNumber" type="number"
+               min="1" class="form-control" />
+    </div>
+
+    <!-- Knap til at gemme sæsonen -->
+    <button type="submit" class="btn btn-primary">
+        Opret sæson
+    </button>
+
+    <!-- Link tilbage til sæsonoversigten -->
+    <a asp-page="Index" class="btn btn-secondary">
+        Annuller
+    </a>
+
+</form>

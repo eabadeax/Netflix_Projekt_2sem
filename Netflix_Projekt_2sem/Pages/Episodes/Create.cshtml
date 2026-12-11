@@ -1,0 +1,60 @@
+﻿
+@page
+@model Netflix_Projekt_2sem.Pages.Episodes.CreateModel
+
+@{
+    ViewData["Title"] = "Opret episode";
+}
+
+<h1>Opret episode</h1>
+
+<!-- Formular til oprettelse af en episode -->
+<form method="post">
+
+    <!-- Vælg hvilken sæson episoden skal tilhøre -->
+    <div class="mb-3">
+        <label class="form-label">Sæson</label>
+        <select asp-for="Episode.SeasonId"
+                class="form-select"
+                asp-items="Model.SeasonOptions">
+            <option value="">Vælg en sæson</option>
+        </select>
+    </div>
+
+    <!-- Indtast episodens nummer -->
+    <div class="mb-3">
+        <label asp-for="Episode.EpisodeNumber" class="form-label">
+            Episodenummer
+        </label>
+        <input asp-for="Episode.EpisodeNumber"
+               type="number" min="1" class="form-control" />
+    </div>
+
+    <!-- Indtast episodens titel -->
+    <div class="mb-3">
+        <label asp-for="Episode.Title" class="form-label">
+            Titel
+        </label>
+        <input asp-for="Episode.Title" class="form-control" />
+    </div>
+
+    <!-- Indtast episodens beskrivelse -->
+    <div class="mb-3">
+        <label asp-for="Episode.Description" class="form-label">
+            Beskrivelse
+        </label>
+        <textarea asp-for="Episode.Description"
+                  class="form-control"></textarea>
+    </div>
+
+    <!-- Knap til at gemme episoden -->
+    <button type="submit" class="btn btn-primary">
+        Opret episode
+    </button>
+
+    <!-- Link tilbage til episodeoversigten -->
+    <a asp-page="Index" class="btn btn-secondary">
+        Annuller
+    </a>
+
+</form>

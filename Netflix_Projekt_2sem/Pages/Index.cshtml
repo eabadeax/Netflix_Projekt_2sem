@@ -55,6 +55,21 @@
     </div>
 </section>
 
+<!--knap der kun vises hvis man er logget ind som admin (for at oprette osv)-->
+@if (User.IsInRole("Admin"))
+{
+    <section class="series-section">
+        <h2>Administration</h2>
+        <p class="section-description">
+            Administrer serier, sæsoner og episoder.
+        </p>
+
+        <a asp-page="/Admin/Index" class="main-button">
+            Administrer indhold
+        </a>
+    </section>
+}
+
 <!-- Populære serier -->
 <section class="series-section" id="popular">
     <h2>Populære serier</h2>
@@ -77,6 +92,8 @@
         }
     </div>
 </section>
+
+
 
 <!-- Nye serier -->
 <section class="series-section">

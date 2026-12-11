@@ -1,0 +1,42 @@
+﻿
+@page "{id:int}"
+@model Netflix_Projekt_2sem.Pages.Series.EditModel
+
+@{
+    ViewData["Title"] = "Rediger serie";
+}
+
+<!-- Overskrift på siden -->
+<h1>Rediger serie</h1>
+
+<!-- Formular til at redigere seriens oplysninger -->
+<form method="post">
+
+    <!-- Skjult felt, der holder styr på seriens ID -->
+    <input type="hidden" asp-for="Series.SeriesId" />
+
+    <!-- Felt til seriens titel -->
+    <div class="mb-3">
+        <label asp-for="Series.Title" class="form-label">Titel</label>
+        <input asp-for="Series.Title" class="form-control" />
+    </div>
+
+    <!-- Felt til seriens beskrivelse -->
+    <div class="mb-3">
+        <label asp-for="Series.Description" class="form-label">Beskrivelse</label>
+        <textarea asp-for="Series.Description" class="form-control"></textarea>
+    </div>
+
+    <!-- Felt til seriens udgivelsesdato -->
+    <div class="mb-3">
+        <label asp-for="Series.ReleaseYear" class="form-label">Udgivelsesdato</label>
+        <input asp-for="Series.ReleaseYear" type="date" class="form-control" />
+    </div>
+
+    <!-- Knap til at gemme ændringerne -->
+    <button type="submit" class="btn btn-primary">Gem ændringer</button>
+
+    <!-- Link tilbage til serieoversigten -->
+    <a asp-page="Index" class="btn btn-secondary">Annuller</a>
+
+</form>

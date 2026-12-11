@@ -11,7 +11,7 @@ namespace Netflix_Projekt_2sem
 
         public int SeasonId { get; set; }
 
-        public Season Season { get; set; }
+        public Season? Season { get; set; }
 
         public string Description { get; set; }
     }

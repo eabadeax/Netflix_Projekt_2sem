@@ -1,0 +1,58 @@
+﻿
+@page
+@model Netflix_Projekt_2sem.Pages.Series.IndexModel
+
+@{
+    ViewData["Title"] = "Administrer serier";
+}
+
+<!--Overskrift på administrationssiden -->
+<h1>Administrer serier</h1>
+
+<a asp-page="/Admin/Index" class="btn btn-secondary mb-3">
+    Tilbage til administrer indhold
+</a>
+
+<p>Her kan du oprette, redigere og slette serier.</p>
+
+<!-- Link til siden, hvor admin kan oprette en ny serie -->
+<a asp-page="Create" class="btn btn-primary mb-3">
+    Opret ny serie
+</a>
+
+<!-- Viser alle serier fra databasen i en tabel -->
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titel</th>
+            <th>Beskrivelse</th>
+            <th>Udgivelsesår</th>
+            <th>Handlinger</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var series in Model.SeriesList)
+        {
+            <tr>
+                <td>@series.Title</td>
+                <td>@series.Description</td>
+                <td>@series.ReleaseYear.Year</td>
+                <td>
+                    <!-- Link til redigering af den valgte serie -->
+                    <a asp-page="Edit"
+                       asp-route-id="@series.SeriesId"
+                       class="btn btn-warning btn-sm">
+                        Rediger
+                    </a>
+
+                    <!-- Link til sletning af den valgte serie -->
+                    <a asp-page="Delete"
+                       asp-route-id="@series.SeriesId"
+                       class="btn btn-danger btn-sm">
+                        Slet
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

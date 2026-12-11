@@ -1,0 +1,48 @@
+﻿
+@page
+@model Netflix_Projekt_2sem.Pages.Seasons.IndexModel
+
+@{
+    ViewData["Title"] = "Administrer sæsoner";
+}
+
+<h1>Administrer sæsoner</h1>
+
+<a asp-page="/Admin/Index" class="btn btn-secondary mb-3">
+    Tilbage til administrer indhold
+</a>
+
+<!-- Gennemgår alle serier fra databasen -->
+@foreach (var series in Model.SeriesList)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+
+            <!-- Viser seriens titel -->
+            <h4>@series.Title</h4>
+
+            <!-- Viser seriens sæsoner -->
+            @if (series.Seasons.Any())
+            {
+                <ul>
+                    @foreach (var season in series.Seasons)
+                    {
+                        <li>Sæson @season.SeasonNumber</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p>Der er endnu ikke oprettet sæsoner.</p>
+            }
+
+            <!-- Link til at oprette en sæson til denne serie -->
+            <a asp-page="Create"
+               asp-route-seriesId="@series.SeriesId"
+               class="btn btn-primary">
+                Opret sæson
+            </a>
+
+        </div>
+    </div>
+}
