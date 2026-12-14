@@ -1,0 +1,39 @@
+﻿
+@page
+@model Netflix_Projekt_2sem.Pages.Series.CreateModel
+
+@{
+    ViewData["Title"] = "Opret serie";
+}
+
+<!-- Overskrift på siden -->
+<h1>Opret ny serie</h1>
+
+<!-- Formular til oprettelse af en serie -->
+<form method="post">
+
+    <!-- Indtast seriens titel -->
+    <div class="mb-3">
+        <label asp-for="Series.Title" class="form-label">Titel</label>
+        <input asp-for="Series.Title" class="form-control" />
+    </div>
+
+    <!-- Indtast seriens beskrivelse -->
+    <div class="mb-3">
+        <label asp-for="Series.Description" class="form-label">Beskrivelse</label>
+        <textarea asp-for="Series.Description" class="form-control"></textarea>
+    </div>
+
+    <!-- Indtast seriens udgivelsesdato -->
+    <div class="mb-3">
+        <label asp-for="Series.ReleaseYear" class="form-label">Udgivelsesdato</label>
+        <input asp-for="Series.ReleaseYear" type="date" class="form-control" />
+    </div>
+
+    <!-- Knap til at gemme serien -->
+    <button type="submit" class="btn btn-primary">Opret serie</button>
+
+    <!-- Link tilbage til oversigten -->
+    <a asp-page="Index" class="btn btn-secondary">Annuller</a>
+
+</form>

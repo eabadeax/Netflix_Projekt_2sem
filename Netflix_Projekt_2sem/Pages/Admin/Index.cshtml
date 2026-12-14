@@ -1,0 +1,54 @@
+﻿@page
+@model Netflix_Projekt_2sem.Pages.Admin.IndexModel
+
+@{
+    ViewData["Title"] = "Administrer indhold";
+}
+
+<h1>Administrer indhold</h1>
+
+<a asp-page="/Index" class="btn btn-secondary mb-3">
+    Tilbage til forsiden
+</a>
+
+<p>Vælg, hvad du ønsker at administrere.</p>
+
+<div class="row mt-4">
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4>Serier</h4>
+                <p>Opret, rediger og slet serier.</p>
+                <a asp-page="/Series/Index" class="btn btn-primary">
+                    Administrer serier
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4>Sæsoner</h4>
+                <p>Opret sæsoner til eksisterende serier.</p>
+                <a asp-page="/Seasons/Index" class="btn btn-primary">
+                    Administrer sæsoner
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4>Episoder</h4>
+                <p>Opret episoder til eksisterende sæsoner.</p>
+                <a asp-page="/Episodes/Index" class="btn btn-primary">
+                    Administrer episoder
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -9,7 +9,7 @@ namespace Netflix_Projekt_2sem
 
         public int SeriesId { get; set; }
 
-        public Series Series { get; set; }
+        public Series? Series { get; set; }
 
         public List<Episode> Episodes { get; set; } = new List<Episode>();
 
