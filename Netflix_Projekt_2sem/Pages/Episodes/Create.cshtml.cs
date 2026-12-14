@@ -4,9 +4,11 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Netflix_Projekt_2sem.Data;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Netflix_Projekt_2sem.Pages.Episodes
 {
+    [Authorize(Roles = "Admin")]
     public class CreateModel : PageModel
     {
         private readonly ApplicationDbContext _context;

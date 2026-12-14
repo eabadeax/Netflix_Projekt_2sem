@@ -24,6 +24,9 @@ builder.Services.AddAuthentication(
     {
         // Sender brugere uden login til login-siden
         options.LoginPath = "/Login";
+
+        // Sender brugere uden administratorrettigheder til adgang nægtet-siden
+        options.AccessDeniedPath = "/AccessDenied";
     });
 
 // Aktiverer kontrol af brugerens adgangsrettigheder

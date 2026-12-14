@@ -2,9 +2,11 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Netflix_Projekt_2sem.Data;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Netflix_Projekt_2sem.Pages.Series
 {
+    [Authorize(Roles = "Admin")]
     public class IndexModel : PageModel
     {
         private readonly ApplicationDbContext _context;

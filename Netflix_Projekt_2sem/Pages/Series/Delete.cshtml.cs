@@ -2,9 +2,11 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Netflix_Projekt_2sem.Data;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Netflix_Projekt_2sem.Pages.Series
 {
+    [Authorize(Roles = "Admin")]
     public class DeleteModel : PageModel
     {
         private readonly ApplicationDbContext _context;
