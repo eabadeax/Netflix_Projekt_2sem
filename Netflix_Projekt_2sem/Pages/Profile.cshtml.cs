@@ -10,13 +10,13 @@ namespace Netflix_Projekt_2sem.Pages
         private readonly UserSeriesRepository _repository;
 
         // Liste over serier, som brugeren gerne vil se
-        public List<Series> WantToWatch { get; set; } = new();
+        public List<Netflix_Projekt_2sem.Series> WantToWatch { get; set; } = new();
 
         // Liste over serier, som brugeren er i gang med at se
-        public List<Series> Watching { get; set; } = new();
+        public List<Netflix_Projekt_2sem.Series> Watching { get; set; } = new();
 
         // Liste over serier, som brugeren allerede har set
-        public List<Series> Watched { get; set; } = new();
+        public List<Netflix_Projekt_2sem.Series> Watched { get; set; } = new();
 
         // Besked, der vises, hvis brugeren ikke er logget ind
         public string? ErrorMessage { get; set; }

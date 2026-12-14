@@ -11,9 +11,9 @@ namespace Netflix_Projekt_2sem.Pages
         private readonly ApplicationDbContext _context;
 
         // Indeholder de forskellige serielister
-        public List<Series> AllSeries { get; set; } = new();
-        public List<Series> NewSeries { get; set; } = new();
-        public List<Series> RecentlyAdded { get; set; } = new();
+        public List<Netflix_Projekt_2sem.Series> AllSeries { get; set; } = new();
+        public List<Netflix_Projekt_2sem.Series> NewSeries { get; set; } = new();
+        public List<Netflix_Projekt_2sem.Series> RecentlyAdded { get; set; } = new();
 
         // Modtager databaseforbindelsen
         public IndexModel(ApplicationDbContext context)
