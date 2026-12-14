@@ -240,3 +240,357 @@ body {
     padding: 7px 9px;
   }
 }
+
+
+/* Login og registrering */
+
+.account-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+.account-card {
+    background: linear-gradient(135deg, #000000, #351313);
+    border: 1px solid #444444;    
+    border-radius: 8px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.account-card button.main-button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 0;
+}
+
+.account-card h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.account-card p {
+    color: #aaaaaa;
+    margin-bottom: 25px;
+}
+
+.login-field {
+    margin-bottom: 20px;
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 12px;
+    background-color: #333333;
+    color: white;
+    border: 1px solid #555555;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.login-field input::placeholder {
+    color: #aaaaaa;
+}
+
+.login-field input:focus {
+    border-color: #e50914;
+    outline: 1px solid #e50914;
+}
+
+.account-switch {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #444444;
+    text-align: center;
+    color: #aaaaaa;
+}
+
+.account-switch a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.account-switch a:hover {
+    text-decoration: underline;
+}
+
+/* Navbar */
+
+.flixlist-navbar {
+  background: linear-gradient(90deg, #000000, #351313);
+  border-bottom: 2px solid #e40914;
+  padding: 15px 0;
+}
+
+.flixlist-navbar .navbar-brand {
+  color: #e50914;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.flixlist-navbar .navbar-brand:hover {
+  color: #e50914;
+}
+
+.flixlist-navbar .nav-link {
+  color: #cccccc;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+
+.flixlist-navbar .nav-link:hover {
+  color: white;
+}
+
+.flixlist-navbar .account-nav {
+  margin-left: auto;
+}
+
+.flixlist-navbar .main-button {
+  margin-top: 0;
+  padding: 8px 18px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.netflix-navbar .navbar-nav {
+  align-items: center;
+  gap: 12px;
+}
+
+/* Administration */
+
+.admin-hero {
+  min-height: 220px;
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.admin-hero .hero-label {
+  color: #e50914;
+}
+
+.admin-card {
+  background-color: #222222;
+  color: white;
+  border: 1px solid #444444;
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+
+.admin-card:hover {
+  transform: translateY(-4px);
+}
+
+.admin-card .card-body {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-card h4 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.admin-card p {
+  color: #aaaaaa;
+  margin-bottom: 20px;
+}
+
+.admin-card .main-button {
+  margin-top: auto;
+  text-align: center;
+  font-weight: bold;
+}
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-actions .main-button {
+  margin-top: 0;
+}
+
+/* Admin-tabeller */
+.admin-table {
+  --bs-table-bg: #222222;
+  --bs-table-color: white;
+  --bs-table-border-color: #444444;
+
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.admin-table thead th {
+  background-color: #333333;
+  font-weight: bold;
+  padding: 18px;
+}
+
+.admin-table tbody td {
+  padding: 18px;
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:hover td {
+  background-color: #292929;
+}
+
+.edit-button, .delete-button {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.edit-button {
+  background-color: #333333;
+  border: 1px solid #555555;
+  color: white;
+}
+
+.edit-button:hover {
+  background-color: #444444;
+  color: white;
+}
+
+.delete-button {
+  border: 1px solid #e50914;
+  color: #ff5555;
+}
+
+.delete-button:hover {
+  background-color: #e50914;
+  color: white;
+}
+
+/* Administration: Sæsoner + episoder */
+.admin-list-card:hover {
+  transform: none;
+}
+
+.admin-list-caard .main-button {
+  align-self: flex-start;
+  margin-top: 15px;
+}
+
+.admin-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 15px;
+}
+
+.admin-list li {
+  background-color: #333333;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  color: #cccccc;
+}
+
+.admin-season {
+  background: #292929;
+  border: 1px solid #444444;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.admin-season h5 {
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* Admin-formularer */
+
+.admin-form-card {
+  max-width: 500px;
+  padding: 30px;
+  margin: 20px 0;
+}
+
+.admin-form-card .form-control,
+.admin-form-card .form-select {
+    background-color: #333333;
+    color: white;
+    border: 1px solid #555555;
+    border-radius: 5px;
+    padding: 12px;
+    font-family: inherit;
+    color-scheme: dark;
+}
+
+.admin-form-card .form-label {
+    color: white;
+    margin-bottom: 8px;
+}
+
+.admin-form-card .form-control:focus,
+.admin-form-card .form-select:focus {
+    background-color: #333333;
+    color: white;
+    border-color: #e50914;
+    outline: 1px solid #e50914;
+    box-shadow: none;
+}
+
+.admin-form-card .form-control::placeholder {
+    color: #aaaaaa;
+}
+
+.admin-form-card textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.admin-form-card .genre-button {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.delete-warning {
+    color: #cccccc;
+    font-size: 17px;
+    margin-bottom: 20px;
+    border-left: 3px solid #e50914;
+    padding-left: 12px;
+}
+
+.delete-details {
+    background-color: #222222;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.delete-details p {
+    margin-bottom: 12px;
+}
+
+.delete-details p:last-child {
+    margin-bottom: 0;
+}
+
+.delete-details strong {
+    color: white;
+}

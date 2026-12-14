@@ -5,22 +5,27 @@
     ViewData["Title"] = "Administrer indhold";
 }
 
-<h1>Administrer indhold</h1>
+<section class="hero-section admin-hero">
+    <div class="hero-content">
+        <p class="hero-label">ADMINISTRATION</p>
 
-<a asp-page="/Index" class="btn btn-secondary mb-3">
-    Tilbage til forsiden
-</a>
+        <h1>Administrer indhold</h1>
 
-<p>Vælg, hvad du ønsker at administrere.</p>
+        <p>Vælg, hvad du ønsker at administrere.</p>
+
+        <a asp-page="/Index" class="genre-button">
+            Tilbage til forsiden
+        </a>
+    </div>
+</section>
 
 <div class="row mt-4">
-
     <div class="col-md-4 mb-3">
-        <div class="card h-100">
+        <div class="card h-100 admin-card">
             <div class="card-body">
                 <h4>Serier</h4>
                 <p>Opret, rediger og slet serier.</p>
-                <a asp-page="/Series/Index" class="btn btn-primary">
+                <a asp-page="/Series/Index" class="main-button">
                     Administrer serier
                 </a>
             </div>
@@ -28,11 +33,11 @@
     </div>
 
     <div class="col-md-4 mb-3">
-        <div class="card h-100">
+        <div class="card h-100 admin-card">
             <div class="card-body">
                 <h4>Sæsoner</h4>
                 <p>Opret sæsoner til eksisterende serier.</p>
-                <a asp-page="/Seasons/Index" class="btn btn-primary">
+                <a asp-page="/Seasons/Index" class="main-button">
                     Administrer sæsoner
                 </a>
             </div>
@@ -40,15 +45,14 @@
     </div>
 
     <div class="col-md-4 mb-3">
-        <div class="card h-100">
+        <div class="card h-100 admin-card">
             <div class="card-body">
                 <h4>Episoder</h4>
                 <p>Opret episoder til eksisterende sæsoner.</p>
-                <a asp-page="/Episodes/Index" class="btn btn-primary">
+                <a asp-page="/Episodes/Index" class="main-button">
                     Administrer episoder
                 </a>
             </div>
         </div>
     </div>
-
 </div>

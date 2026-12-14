@@ -11,9 +11,9 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm flixlist-navbar mb-3">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">Netflix_Projekt_2sem</a>
+                <a class="navbar-brand" asp-area="" asp-page="/Index">FLIXLIST</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -21,14 +21,14 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                            <a class="nav-link" asp-area="" asp-page="/Index">Hjem</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
+                            <a class="nav-link" asp-area="" asp-page="/Privacy">Privatlivspolitik</a>
                         </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item">
+                            <li class="nav-item account-nav">
                                 <span class="nav-link">
                                     Hej, @User.Identity.Name
                                 </span>
@@ -36,14 +36,14 @@
 
                             <li class="nav-item">
                                 <form method="post" asp-page="/Account/Logout" asp-area="">
-                                    <button type="submit" class="btn btn-danger">Log ud</button>
+                                    <button type="submit" class="main-button">Log ud</button>
                                 </form>
                             </li> 
                         }
                         else
                         {
-                            <li class="nav-item">
-                                <a class="nav-link" asp-page="/Account/Login">Login</a>
+                            <li class="nav-item account-nav">
+                                <a class="main-button" asp-page="/Account/Login">Login</a>
                             </li>   
                         }
                     </ul>

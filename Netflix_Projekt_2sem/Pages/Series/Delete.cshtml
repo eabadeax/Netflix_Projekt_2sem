@@ -1,34 +1,38 @@
-﻿
-@page "{id:int}"
+﻿@page "{id:int}"
 @model Netflix_Projekt_2sem.Pages.Series.DeleteModel
 
 @{
     ViewData["Title"] = "Slet serie";
 }
 
-<!-- Overskrift på siden -->
-<h1>Slet serie</h1>
+<div class="account-container">
+    <div class="account-card admin-form-card">
+        <!-- Overskrift på siden -->
+        <h1>Slet serie</h1>
 
-<!-- Spørger om admin er sikker på, at serien skal slettes -->
-<h3>Er du sikker på, at du vil slette denne serie?</h3>
+        <div class="delete-warning">
+            Er du sikker på, at du vil slette denne serie?
+        </div>
+        
+        <!-- Viser oplysninger om serien -->
+        <div class="mb-3 delete-details">
+            <p><strong>Titel:</strong> @Model.Series.Title</p>
+            <p><strong>Beskrivelse:</strong> @Model.Series.Description</p>
+            <p><strong>Udgivelsesår:</strong> @Model.Series.ReleaseYear.Year</p>
+        </div>
 
-<!-- Viser oplysninger om serien -->
-<div class="mb-3">
-    <p><strong>Titel:</strong> @Model.Series.Title</p>
-    <p><strong>Beskrivelse:</strong> @Model.Series.Description</p>
-    <p><strong>Udgivelsesår:</strong> @Model.Series.ReleaseYear.Year</p>
+        <!-- Formular til at bekræfte sletning -->
+        <form method="post">
+
+            <!-- Gemmer seriens ID, så vi ved, hvilken serie der skal slettes -->
+            <input type="hidden" asp-for="Series.SeriesId" />
+
+            <!-- Knap til at bekræfte sletning -->
+            <button type="submit" class="main-button">Ja, slet serie</button>
+
+            <!-- Link tilbage til serieoversigten -->
+            <a asp-page="Index" class="genre-button">Annuller</a>
+
+        </form>
+    </div>
 </div>
-
-<!-- Formular til at bekræfte sletning -->
-<form method="post">
-
-    <!-- Gemmer seriens ID, så vi ved, hvilken serie der skal slettes -->
-    <input type="hidden" asp-for="Series.SeriesId" />
-
-    <!-- Knap til at bekræfte sletning -->
-    <button type="submit" class="btn btn-danger">Ja, slet serie</button>
-
-    <!-- Link tilbage til serieoversigten -->
-    <a asp-page="Index" class="btn btn-secondary">Annuller</a>
-
-</form>

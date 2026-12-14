@@ -6,22 +6,28 @@
     ViewData["Title"] = "Administrer serier";
 }
 
-<!--Overskrift på administrationssiden -->
-<h1>Administrer serier</h1>
+<section class="hero-section admin-hero">
+    <div class="hero-content">
+        <p class="hero-label">ADMINISTRATION</p>
 
-<a asp-page="/Admin/Index" class="btn btn-secondary mb-3">
-    Tilbage til administrer indhold
-</a>
+        <h1>Administrer serier</h1>
 
-<p>Her kan du oprette, redigere og slette serier.</p>
+        <p>Her kan du oprette, redigere og slette serier.</p>
 
-<!-- Link til siden, hvor admin kan oprette en ny serie -->
-<a asp-page="Create" class="btn btn-primary mb-3">
-    Opret ny serie
-</a>
+        <div class="admin-actions">
+            <a asp-page="/Admin/Index" class="genre-button">
+                Tilbage til forsiden
+            </a>
+
+            <a asp-page="Create" class="main-button">
+                Opret ny serie
+            </a>
+        </div>
+    </div>
+</section>
 
 <!-- Viser alle serier fra databasen i en tabel -->
-<table class="table">
+<table class="table admin-table">
     <thead>
         <tr>
             <th>Titel</th>
@@ -41,14 +47,14 @@
                     <!-- Link til redigering af den valgte serie -->
                     <a asp-page="Edit"
                        asp-route-id="@series.SeriesId"
-                       class="btn btn-warning btn-sm">
+                       class="edit-button">
                         Rediger
                     </a>
 
                     <!-- Link til sletning af den valgte serie -->
                     <a asp-page="Delete"
                        asp-route-id="@series.SeriesId"
-                       class="btn btn-danger btn-sm">
+                       class="delete-button">
                         Slet
                     </a>
                 </td>

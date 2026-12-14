@@ -6,16 +6,27 @@
     ViewData["Title"] = "Administrer episoder";
 }
 
-<h1>Administrer episoder</h1>
+<section class="hero-section admin-hero">
+    <div class="hero-content">
+        <p class="hero-label">ADMINISTRATION</p>
 
-<a asp-page="/Admin/Index" class="btn btn-secondary mb-3">
-    Tilbage til administrer indhold
-</a>
+        <h1>Administrer episoder</h1>
 
+        <p>Her kan du oprette, redigere og slette episoder.</p>
+
+        <div class="admin-actions">
+            <a asp-page="/Admin/Index" class="genre-button">
+                Tilbage til forsiden
+            </a>
+
+            </a>
+        </div>
+    </div>
+</section>
 <!-- Gennemgår alle serier -->
 @foreach (var series in Model.SeriesList)
 {
-    <div class="card mb-3">
+    <div class="card mb-3 admin-card admin-list-card">
         <div class="card-body">
 
             <!-- Viser seriens titel -->
@@ -24,13 +35,13 @@
             <!-- Gennemgår seriens sæsoner -->
             @foreach (var season in series.Seasons)
             {
-                <div class="ms-3 mb-3">
+                <div class="admin-season">
                     <h5>Sæson @season.SeasonNumber</h5>
 
                     <!-- Viser sæsonens episoder -->
                     @if (season.Episodes.Any())
                     {
-                        <ul>
+                        <ul class="admin-list">
                             @foreach (var episode in season.Episodes)
                             {
                                 <li>
@@ -48,7 +59,7 @@
                     <!-- Link til at oprette en episode i denne sæson -->
                     <a asp-page="Create"
                        asp-route-seasonId="@season.SeasonId"
-                       class="btn btn-primary btn-sm">
+                       class="main-button">
                         Opret episode
                     </a>
                 </div>

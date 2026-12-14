@@ -4,28 +4,32 @@
     ViewData["Title"] = "Login";
 }
 
-<div>
-    <h1>Login</h1>
-    <p>Log ind på din konto.</p>
+<div class="account-container">
+    <div class="account-card">
+        <h1>Login</h1>
+        <p>Log ind på din konto.</p>
 
-    <form method="post">
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <form method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-        <div class="login-field">
-            <label for="email">E-mail</label>
-            <input type="email" id="email" name="Email" placeholder="Indtast e-mail" novalidate>
-            <span asp-validation-for="Email" class="text-danger"></span>
-        </div>
+            <div class="login-field">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="Email" placeholder="Indtast e-mail">
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
    
-        <div class="login-field">
-            <label for="password">Adgangskode</label>
-            <input type="password" id="password" name="Password" placeholder="Indtast adgangskode">
-            <span asp-validation-for="Password" class="text-danger"></span>
+            <div class="login-field">
+                <label for="password">Adgangskode</label>
+                <input type="password" id="password" name="Password" placeholder="Indtast adgangskode">
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="main-button">Log ind</button>
+        </form>
+
+        <div class="account-switch">
+            <span>Har du ikke en konto?</span>
+            <a asp-area="" asp-page="/Account/Register">Opret dig her</a>
         </div>
-
-        <button type="submit" class="btn btn-success">Log ind</button>
-    </form>
-
-    <p>Har du ikke en konto?</p> <a class="btn btn-success" asp-area="" asp-page="/Account/Register">Opret dig her</a>
-
+    </div>
 </div>
