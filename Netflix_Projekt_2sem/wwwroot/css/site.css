@@ -194,3 +194,49 @@ body {
     height: 180px;
   }
 }
+
+/* Samler watchlist-knapperne under hver serie */
+.watchlist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+}
+
+/* Fjerner standardafstand omkring formularerne */
+.watchlist-actions form {
+  margin: 0;
+}
+
+/* Udseende på watchlist-knapperne */
+.watchlist-actions button {
+  background-color: #333333;
+  color: white;
+  border: 1px solid #555555;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Rød farve, når brugeren holder musen over en knap */
+.watchlist-actions button:hover {
+  background-color: #e50914;
+  border-color: #e50914;
+}
+
+/* Synlig markering ved tastaturbetjening */
+.watchlist-actions button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* Tilpasser knapperne til mindre skærme */
+@media (max-width: 600px) {
+  .watchlist-actions button {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+}

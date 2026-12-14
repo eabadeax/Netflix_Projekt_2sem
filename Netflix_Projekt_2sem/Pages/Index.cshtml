@@ -1,40 +1,53 @@
 ﻿@page
 @model IndexModel
 
+
 @{
     ViewData["Title"] = "Forside";
 
-    // Eksempeldata til forsiden.
-    // Senere kan vi hente serierne fra SQL-databasen.
+    // Finder seriens ID i databasen ud fra dens titel
+    int? FindSeriesId(string title)
+    {
+        return Model.AllSeries
+            .Where(s => s.Title == title)
+            .OrderBy(s => s.SeriesId)
+            .Select(s => (int?)s.SeriesId)
+            .FirstOrDefault();
+    }
 
+    // Populære serier
     var popularSeries = new[]
     {
-        new { Title = "Stranger Things", Genre = "Sci-fi", Year = 2025, Color = "poster-red" },
-        new { Title = "Wednesday", Genre = "Mysterie", Year = 2025,  Color = "poster-purple" },
-        new { Title = "The Witcher", Genre = "Fantasy", Year = 2025, Color = "poster-blue" },
-        new { Title = "Squid Game", Genre = "Thriller", Year = 2025, Color = "poster-green" }
+        new { Title = "Stranger Things", SeriesId = FindSeriesId("Stranger Things"), Genre = "Sci-fi", Year = 2025, Color = "poster-red" },
+        new { Title = "Wednesday", SeriesId = FindSeriesId("Wednesday"), Genre = "Mysterie", Year = 2025, Color = "poster-purple" },
+        new { Title = "The Witcher", SeriesId = FindSeriesId("The Witcher"), Genre = "Fantasy", Year = 2025, Color = "poster-blue" },
+        new { Title = "Squid Game", SeriesId = FindSeriesId("Squid Game"), Genre = "Thriller", Year = 2025, Color = "poster-green" }
     };
 
+    // Nye serier
     var newSeries = new[]
     {
-        new { Title = "The Night Agent", Genre = "Action", Year = 2026, Color = "poster-blue" },
-        new { Title = "Dark Matter", Genre = "Sci-fi", Year = 2026, Color = "poster-purple" },
-        new { Title = "The Recruit", Genre = "Drama", Year = 2026, Color = "poster-red" }
+        new { Title = "The Night Agent", SeriesId = FindSeriesId("The Night Agent"), Genre = "Action", Year = 2026, Color = "poster-blue" },
+        new { Title = "Dark Matter", SeriesId = FindSeriesId("Dark Matter"), Genre = "Sci-fi", Year = 2026, Color = "poster-purple" },
+        new { Title = "The Recruit", SeriesId = FindSeriesId("The Recruit"), Genre = "Drama", Year = 2026, Color = "poster-red" }
     };
 
+    // Senest tilføjede serier
     var recentlyAdded = new[]
     {
-        new { Title = "Breaking Bad", Genre = "Drama", Year = 2025,  Color = "poster-green" },
-        new { Title = "Lucifer", Genre = "Fantasy", Year = 2025, Color = "poster-red" },
-        new { Title = "You", Genre = "Thriller", Year = 2025,  Color = "poster-purple" }
+        new { Title = "Breaking Bad", SeriesId = FindSeriesId("Breaking Bad"), Genre = "Drama", Year = 2025, Color = "poster-green" },
+        new { Title = "Lucifer", SeriesId = FindSeriesId("Lucifer"), Genre = "Fantasy", Year = 2025, Color = "poster-red" },
+        new { Title = "You", SeriesId = FindSeriesId("You"), Genre = "Thriller", Year = 2025, Color = "poster-purple" }
     };
 
+    // Genrer, der vises på forsiden
     var genres = new[]
     {
         "Action", "Drama", "Comedy", "Fantasy",
         "Horror", "Mystry", "Romantic", "Sci-fi"
     };
 }
+
 
 <!-- Velkomstsektion -->
 <section class="hero-section">
@@ -87,6 +100,40 @@
                     <h3>@series.Title</h3>
                     <p>@series.Genre · @series.Year</p>
                 </div>
+                @* Knapper til at administrere seriens watchlist-status *@
+                @if (User.Identity?.IsAuthenticated == true && series.SeriesId.HasValue)
+                {
+                    <div class="watchlist-actions">
+
+                        @* Tilføjer serien til listen Vil se *@
+                        <form method="post" asp-page-handler="SetStatus">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                            <input type="hidden" name="status" value="WantToWatch" />
+                            <button type="submit">Vil se</button>
+                        </form>
+
+                        @* Ændrer status til Ser i øjeblikket *@
+                        <form method="post" asp-page-handler="SetStatus">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                            <input type="hidden" name="status" value="Watching" />
+                            <button type="submit">Ser i øjeblikket</button>
+                        </form>
+
+                        @* Ændrer status til Har set *@
+                        <form method="post" asp-page-handler="SetStatus">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                            <input type="hidden" name="status" value="Watched" />
+                            <button type="submit">Har set</button>
+                        </form>
+
+                        @* Fjerner serien fra watchlisten *@
+                        <form method="post" asp-page-handler="RemoveFromWatchlist">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                            <button type="submit">Fjern fra watchlist</button>
+                        </form>
+
+                    </div>
+                }
             </div>
         }
     </div>
@@ -112,6 +159,40 @@
                     <h3>@series.Title</h3>
                     <p>@series.Genre · @series.Year</p>
                 </div>
+                @* Knapper til at administrere seriens watchlist-status *@
+                @if (User.Identity?.IsAuthenticated == true && series.SeriesId.HasValue)
+                {
+                    <div class="watchlist-actions">
+
+                        @* Tilføjer serien til listen Vil se *@
+                        <form method="post" asp-page-handler="SetStatus">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                            <input type="hidden" name="status" value="WantToWatch" />
+                            <button type="submit">Vil se</button>
+                        </form>
+
+                        @* Ændrer status til Ser i øjeblikket *@
+                        <form method="post" asp-page-handler="SetStatus">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                            <input type="hidden" name="status" value="Watching" />
+                            <button type="submit">Ser i øjeblikket</button>
+                        </form>
+
+                        @* Ændrer status til Har set *@
+                        <form method="post" asp-page-handler="SetStatus">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                            <input type="hidden" name="status" value="Watched" />
+                            <button type="submit">Har set</button>
+                        </form>
+
+                        @* Fjerner serien fra watchlisten *@
+                        <form method="post" asp-page-handler="RemoveFromWatchlist">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                            <button type="submit">Fjern fra watchlist</button>
+                        </form>
+
+                    </div>
+                }
             </div>
         }
     </div>
@@ -136,6 +217,40 @@
                     <h3>@series.Title</h3>
                     <p>@series.Genre · @series.Year</p>
                 </div>
+                @* Knapper til at administrere seriens watchlist-status *@
+                @if (User.Identity?.IsAuthenticated == true && series.SeriesId.HasValue)
+                {
+                    <div class="watchlist-actions">
+
+                        @* Tilføjer serien til listen Vil se *@
+                        <form method="post" asp-page-handler="SetStatus">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                            <input type="hidden" name="status" value="WantToWatch" />
+                            <button type="submit">Vil se</button>
+                        </form>
+
+                        @* Ændrer status til Ser i øjeblikket *@
+                        <form method="post" asp-page-handler="SetStatus">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                            <input type="hidden" name="status" value="Watching" />
+                            <button type="submit">Ser i øjeblikket</button>
+                        </form>
+
+                        @* Ændrer status til Har set *@
+                        <form method="post" asp-page-handler="SetStatus">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                            <input type="hidden" name="status" value="Watched" />
+                            <button type="submit">Har set</button>
+                        </form>
+
+                        @* Fjerner serien fra watchlisten *@
+                        <form method="post" asp-page-handler="RemoveFromWatchlist">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                            <button type="submit">Fjern fra watchlist</button>
+                        </form>
+
+                    </div>
+                }
             </div>
         }
     </div>

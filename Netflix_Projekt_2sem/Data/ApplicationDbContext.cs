@@ -132,9 +132,9 @@ namespace Netflix_Projekt_2sem.Data
             modelBuilder.Entity<Tag>()
                 .Property(t => t.Name).HasColumnType("varchar(255)");
 
+            // Tillader, at flere serier kan have samme genre
             modelBuilder.Entity<Tag>()
-                .HasIndex(t => t.Name)
-                .IsUnique();
+                .HasIndex(t => t.Name);
 
             modelBuilder.Entity<Series>()
                 .HasIndex(s => s.Description)

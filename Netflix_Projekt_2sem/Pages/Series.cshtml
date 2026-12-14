@@ -1,4 +1,4 @@
-@page
+@page "/AlleSerier"
 @model Netflix_Projekt_2sem.Pages.SeriesModel
 
 @{
@@ -49,13 +49,16 @@
             </form>
             
             @* Viser seriens genrer *@
+           
             @if (series.Tags.Any())
             {
+                @* Viser alle genrer, der er knyttet til serien *@
                 <p>
-                    Genrer:
+                    Genre:
                     @string.Join(", ", series.Tags.Select(tag => tag.Name))
                 </p>
             }
+
         </div>
 
         <hr />
@@ -63,7 +66,9 @@
 }
 else
 {
+    @* Vises, hvis databasen ikke indeholder nogen serier *@
     <p>Der er endnu ikke tilføjet nogen serier.</p>
 }
+
 </body>
 </html>
