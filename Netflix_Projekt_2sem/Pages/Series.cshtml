@@ -1,0 +1,69 @@
+@page
+@model Netflix_Projekt_2sem.Pages.SeriesModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alle serier</title>
+</head>
+<body>
+<h1>Alle serier</h1>
+
+@* Kontrollerer, om databasen indeholder serier *@
+@if (Model.AllSeries.Any())
+{
+    @* Gennemgår alle serier fra databasen *@
+    foreach (var series in Model.AllSeries)
+    {
+        <div class="series-card">
+
+            @* Viser seriens plakat, hvis der findes et billede *@
+            @if (!string.IsNullOrEmpty(series.Image))
+            {
+                <img src="@series.Image"
+                     alt="@series.Title"
+                     width="150" />
+            }
+
+            @* Viser seriens titel *@
+            <h2>@series.Title</h2>
+
+            @* Viser seriens beskrivelse *@
+            <p>@series.Description</p>
+
+            @* Viser seriens udgivelsesår *@
+            <p>Udgivelsesår: @series.ReleaseYear.Year</p>
+            @* Formular med knap til at tilføje serien til watchlisten *@
+            <form method="post">
+                <input type="hidden" name="seriesId" value="@series.SeriesId" />
+
+                <button type="submit" asp-page-handler="AddToWatchlist">
+                    Tilføj til min watchlist
+                </button>
+            </form>
+            
+            @* Viser seriens genrer *@
+            @if (series.Tags.Any())
+            {
+                <p>
+                    Genrer:
+                    @string.Join(", ", series.Tags.Select(tag => tag.Name))
+                </p>
+            }
+        </div>
+
+        <hr />
+    }
+}
+else
+{
+    <p>Der er endnu ikke tilføjet nogen serier.</p>
+}
+</body>
+</html>

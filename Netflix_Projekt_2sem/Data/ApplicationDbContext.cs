@@ -9,12 +9,15 @@ namespace Netflix_Projekt_2sem.Data
             : base(options)
         {
         }
+        // Sikrer, at en bruger kun kan tilføje den samme serie én gang
+   
 
         public DbSet<User> Users { get; set; }
         public DbSet<Series> Series { get; set; }
         public DbSet<Season> Seasons { get; set; }
         public DbSet<Episode> Episodes { get; set; }
         public DbSet<Tag> Tags { get; set; }
+        public DbSet<UserSeries> UserSeries { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -66,6 +69,7 @@ namespace Netflix_Projekt_2sem.Data
             modelBuilder.Entity<Episode>()
                 .Property(e => e.Description).HasColumnName("EpisodeDescription");
 
+            
 
             // Tilføj her:
             modelBuilder.Entity<Episode>()
@@ -74,6 +78,18 @@ namespace Netflix_Projekt_2sem.Data
 
             modelBuilder.Entity<Episode>()
                 .HasIndex(e => e.Description)
+                .IsUnique();
+            
+            // Angiver hvilken SQL-tabel UserSeries-modellen skal bruge
+            modelBuilder.Entity<UserSeries>().ToTable("UserSeries");
+
+// Angiver primærnøglen for brugerens serieliste
+            modelBuilder.Entity<UserSeries>()
+                .HasKey(us => us.UserSeriesId);
+
+// Sikrer, at en bruger kun kan tilføje den samme serie én gang
+            modelBuilder.Entity<UserSeries>()
+                .HasIndex(us => new { us.UserId, us.SeriesId })
                 .IsUnique();
 
             // Tekstfelter i databasen
@@ -123,6 +139,23 @@ namespace Netflix_Projekt_2sem.Data
             modelBuilder.Entity<Series>()
                 .HasIndex(s => s.Description)
                 .IsUnique();
+            
+            // Sikrer, at en bruger kun kan tilføje den samme serie én gang
+            modelBuilder.Entity<UserSeries>()
+                .HasIndex(us => new { us.UserId, us.SeriesId })
+                .IsUnique();
+            
+            // Forbinder UserSeries med den bruger, der har tilføjet serien
+            modelBuilder.Entity<UserSeries>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(us => us.UserId);
+
+// Forbinder UserSeries med den serie, brugeren har tilføjet
+            modelBuilder.Entity<UserSeries>()
+                .HasOne<Series>()
+                .WithMany()
+                .HasForeignKey(us => us.SeriesId);
         }
     }
 }

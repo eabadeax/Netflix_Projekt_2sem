@@ -1,0 +1,135 @@
+
+@page
+@model Netflix_Projekt_2sem.Pages.Profile
+
+@{
+    // Angiver sidens titel
+    ViewData["Title"] = "Min profil";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Min profil</title>
+
+    <!-- Henter CSS-filen, så profilsiden får sit design -->
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <!-- Overskrift på brugerens profil -->
+    <h1>Min profil</h1>
+    <p>Her kan du holde styr på dine serier.</p>
+
+    <!-- Viser en fejlbesked, hvis brugeren ikke er logget ind -->
+    @if (Model.ErrorMessage != null)
+    {
+        <p>@Model.ErrorMessage</p>
+    }
+    else
+    {
+        <!-- Første kategori: Serier brugeren gerne vil se -->
+        <section class="profile-section">
+            <h2>Vil se</h2>
+
+            @if (Model.WantToWatch.Count == 0)
+            {
+                <p>Du har ikke tilføjet nogen serier endnu.</p>
+            }
+            else
+            {
+                <div class="series-grid">
+
+                    <!-- Gennemgår alle serier i brugerens watchlist -->
+                    @foreach (var series in Model.WantToWatch)
+                    {
+                        <div class="series-card">
+
+                            <!-- Viser seriens billede, hvis det findes -->
+                            @if (!string.IsNullOrEmpty(series.Image))
+                            {
+                                <img src="@series.Image" alt="@series.Title" />
+                            }
+
+                            <!-- Viser seriens titel og beskrivelse -->
+                            <h3>@series.Title</h3>
+                            <p>@series.Description</p>
+                        </div>
+                    }
+
+                </div>
+            }
+        </section>
+
+        <!-- Anden kategori: Serier brugeren er i gang med -->
+        <section class="profile-section">
+            <h2>Ser i øjeblikket</h2>
+
+            @if (Model.Watching.Count == 0)
+            {
+                <p>Du ser ikke nogen serier lige nu.</p>
+            }
+            else
+            {
+                <div class="series-grid">
+
+                    <!-- Gennemgår alle igangværende serier -->
+                    @foreach (var series in Model.Watching)
+                    {
+                        <div class="series-card">
+
+                            <!-- Viser seriens billede -->
+                            @if (!string.IsNullOrEmpty(series.Image))
+                            {
+                                <img src="@series.Image" alt="@series.Title" />
+                            }
+
+                            <h3>@series.Title</h3>
+                            <p>@series.Description</p>
+                        </div>
+                    }
+
+                </div>
+            }
+        </section>
+
+        <!-- Tredje kategori: Serier brugeren har set -->
+        <section class="profile-section">
+            <h2>Set</h2>
+
+            @if (Model.Watched.Count == 0)
+            {
+                <p>Du har ikke afsluttet nogen serier endnu.</p>
+            }
+            else
+            {
+                <div class="series-grid">
+
+                    <!-- Gennemgår alle afsluttede serier -->
+                    @foreach (var series in Model.Watched)
+                    {
+                        <div class="series-card">
+
+                            <!-- Viser seriens billede -->
+                            @if (!string.IsNullOrEmpty(series.Image))
+                            {
+                                <img src="@series.Image" alt="@series.Title" />
+                            }
+
+                            <h3>@series.Title</h3>
+                            <p>@series.Description</p>
+                        </div>
+                    }
+
+                </div>
+            }
+        </section>
+    }
+
+</div>
+
+</body>
+</html>
