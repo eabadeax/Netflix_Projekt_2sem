@@ -22,26 +22,26 @@ namespace Netflix_Projekt_2sem.Pages.Account
         [Required(ErrorMessage = "Feltet skal udfyldes.")]
         [RegularExpression(@"^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$",
         ErrorMessage = "Indtast en gyldig e-mailadresse.")]
-        public string Email {get; set;} = string.Empty;
+        public string Email { get; set; } = string.Empty;
 
         [BindProperty]
         [Required(ErrorMessage = "Feltet skal udfyldes.")]
-        [RegularExpression(@"^[a-zA-ZæøåÆØÅ0-9_]{3,20}$", 
+        [RegularExpression(@"^[a-zA-ZæøåÆØÅ0-9_]{3,20}$",
         ErrorMessage = "Brugernavnet skal være 3-20 tegn og må kun indeholde bogstaver, tal og underscore.")]
-        public string Username {get; set;} = string.Empty;
+        public string Username { get; set; } = string.Empty;
 
         [BindProperty]
         [Required(ErrorMessage = "Feltet skal udfyldes.")]
         [StringLength(128, MinimumLength = 15, ErrorMessage = "Adgangskoden skal være mellem 15 og 128 tegn.")]
-        public string Password {get; set;} = string.Empty;
+        public string Password { get; set; } = string.Empty;
 
         [BindProperty]
         [Required(ErrorMessage = "Feltet skal udfyldes.")]
         [Compare(nameof(Password), ErrorMessage = "Adgangskoderne er ikke ens.")]
-        public string ConfirmPassword {get; set;} = string.Empty;
-    
+        public string ConfirmPassword { get; set; } = string.Empty;
+
         public void OnGet()
-        {  
+        {
         }
 
         public async Task<IActionResult> OnPostAsync()
@@ -63,6 +63,18 @@ namespace Netflix_Projekt_2sem.Pages.Account
                 return Page();
             }
 
+            // Undersøger om brugernavnet allerede findes i databasen
+            bool usernameExists = await _context.Users
+                .AnyAsync(u => u.Username == Username);
+
+            if (usernameExists)
+            {
+                ModelState.AddModelError(nameof(Username),
+                    "Brugernavnet er allerede i brug.");
+
+                return Page();
+            }
+
             // Opretter en ny bruger (uden admin)
             User user = new User
             {
@@ -80,6 +92,8 @@ namespace Netflix_Projekt_2sem.Pages.Account
 
             // Gemmer brugeren i databasen
             await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Din konto er nu oprettet. Du kan logge ind.";
 
             return RedirectToPage("/Account/Login");
         }

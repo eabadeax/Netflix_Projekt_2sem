@@ -9,13 +9,22 @@
         <h1>Login</h1>
         <p>Log ind på din konto.</p>
 
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="success-message">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
         <form method="post" novalidate>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="login-field">
-                <label for="email">E-mail</label>
-                <input type="email" id="email" name="Email" placeholder="Indtast e-mail">
-                <span asp-validation-for="Email" class="text-danger"></span>
+                <label for="LoginInput">E-mail eller brugernavn</label>
+
+                <input type="text" id="LoginInput" name="LoginInput" placeholder="Indtast e-mail eller brugernavn"
+                       value="@Model.LoginInput" />
+                <span asp-validation-for="LoginInput" class="text-danger"></span>
             </div>
    
             <div class="login-field">

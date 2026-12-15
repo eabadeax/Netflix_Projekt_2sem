@@ -23,11 +23,11 @@ namespace Netflix_Projekt_2sem.Pages.Account
         }
 
         [BindProperty]
-        [Required(ErrorMessage = "Feltet skal udfyldes.")]
-        public string Email {get; set;} = "";
+        [Required(ErrorMessage = "Indtast e-mail eller brugernavn.")]
+        public string LoginInput {get; set;} = "";
 
         [BindProperty]
-        [Required(ErrorMessage = "Feltet skal udfyldes.")]
+        [Required(ErrorMessage = "Indtast adgangskode.")]
         public string Password {get; set;} = "";
 
         public void OnGet()
@@ -41,8 +41,8 @@ namespace Netflix_Projekt_2sem.Pages.Account
                 return Page();
             }
 
-            // Finder brugeren i databasen via e-mailen, returnerer null hvis brugeren ikke findes
-            User? user = await _context.Users.FirstOrDefaultAsync(u => u.Email == Email);
+            // Finder brugeren i databasen via e-mailen eller brugernavnet, returnerer null hvis brugeren ikke findes
+            User? user = await _context.Users.FirstOrDefaultAsync(u => u.Email == LoginInput || u.Username == LoginInput);
 
             if (user == null)
             {

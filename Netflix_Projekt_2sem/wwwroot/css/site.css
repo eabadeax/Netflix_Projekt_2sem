@@ -375,6 +375,17 @@ body {
     color: white;
 }
 
+/* Bekræftelse af gennemført handling */
+
+.success-message {
+    background-color: #222222;
+    border-left: 3px solid #4caf50;
+    color: #dddddd;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
 /* Administration */
 
 .admin-hero {
