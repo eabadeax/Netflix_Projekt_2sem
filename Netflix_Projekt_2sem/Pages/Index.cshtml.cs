@@ -79,7 +79,7 @@ namespace Netflix_Projekt_2sem.Pages
         }
 
         // Tilføjer en serie til watchlisten eller ændrer dens status
-        public async Task<IActionResult> OnPostSetStatusAsync(int seriesId, string status)
+        public async Task<IActionResult> OnPostSetStatusAsync(int seriesId, string status, string? returnPage)
         {
             // Henter brugerens ID fra login-cookiens Claims
             string? userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -139,7 +139,8 @@ namespace Netflix_Projekt_2sem.Pages
             // Gemmer ændringen i databasen
             await _context.SaveChangesAsync();
 
-            return RedirectToPage();
+            // Sender brugeren tilbage til den relevante side
+            return RedirectToPage(returnPage == "/Series" ? "/Series" : "/Index");
         }
     }
 }

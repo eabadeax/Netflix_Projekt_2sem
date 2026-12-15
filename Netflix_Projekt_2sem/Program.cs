@@ -10,12 +10,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 
 // Opretter forbindelse til SQL Server gennem Entity Framework Core
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
+builder.Services.AddDbContext<Netflix_Projekt_2sem.Data.ApplicationDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
-
-// Registrerer repository, som bruges til at hente og ændre brugerens serier
-builder.Services.AddScoped<UserSeriesRepository>();
 
 // Aktiverer Cookie Authentication til det eksisterende login-system
 builder.Services.AddAuthentication(

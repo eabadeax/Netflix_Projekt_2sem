@@ -1,15 +1,16 @@
 @model Netflix_Projekt_2sem.Series
 
 @{
-    var statuses = ViewData["WatchlistStatuses"]
-        as Dictionary<int, string>;
+    var watchlistStatuses = ViewData["WatchlistStatuses"] as Dictionary<int, string>;
 
     string? currentStatus = null;
 
-    if (statuses != null)
+    if (watchlistStatuses != null)
     {
-        statuses.TryGetValue(Model.SeriesId, out currentStatus);
+        watchlistStatuses.TryGetValue(Model.SeriesId, out currentStatus);
     }
+
+    string? currentPage = ViewContext.RouteData.Values["page"]?.ToString();
 }
 
 <div class="series-card">
@@ -37,6 +38,7 @@
             <form method="post" asp-page="/Index" asp-page-handler="SetStatus">
                 <input type="hidden" name="seriesId" value="@Model.SeriesId" />
                 <input type="hidden" name="status" value="WantToWatch" />
+                <input type="hidden" name="returnPage" value="@currentPage" />
                 <button 
                     type="submit" class="watchlist-button @(currentStatus == "WantToWatch" ? "main-button" : "genre-button")">
                     Vil se
@@ -47,6 +49,7 @@
             <form method="post" asp-page="/Index" asp-page-handler="SetStatus">
                 <input type="hidden" name="seriesId" value="@Model.SeriesId" />
                 <input type="hidden" name="status" value="Watching" />
+                <input type="hidden" name="returnPage" value="@currentPage" />
                 <button type="submit"
                     class="watchlist-button @(currentStatus == "Watching" ? "main-button" : "genre-button")">
                     Ser i øjeblikket
@@ -57,6 +60,7 @@
             <form method="post" asp-page="/Index" asp-page-handler="SetStatus">
                 <input type="hidden" name="seriesId" value="@Model.SeriesId" />
                 <input type="hidden" name="status" value="Watched" />
+                <input type="hidden" name="returnPage" value="@currentPage" />
                 <button type="submit"
                  class="watchlist-button @(currentStatus == "Watched" ? "main-button" : "genre-button")">
                 Har set

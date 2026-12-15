@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using Netflix_Projekt_2sem.Data;
 using System.Security.Claims;
 
 namespace Netflix_Projekt_2sem.Pages
@@ -9,7 +11,7 @@ namespace Netflix_Projekt_2sem.Pages
     public class Profile : PageModel
     {
         // Repository bruges til at hente brugerens serier fra SQL-databasen
-        private readonly UserSeriesRepository _repository;
+        private readonly ApplicationDbContext _context;
 
         // Liste over serier, som brugeren gerne vil se
         public List<Netflix_Projekt_2sem.Series> WantToWatch { get; set; } = new();
@@ -24,13 +26,13 @@ namespace Netflix_Projekt_2sem.Pages
         public string? ErrorMessage { get; set; }
 
         // Constructor modtager repository gennem Dependency Injection
-        public Profile(UserSeriesRepository repository)
+        public Profile(ApplicationDbContext context)
         {
-            _repository = repository;
+            _context = context;
         }
 
         // OnGet køres, når brugeren åbner profilsiden
-        public void OnGet()
+        public async Task OnGetAsync()
         {
             // Henter brugerens ID fra login-cookiens Claims
             string? userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -43,13 +45,25 @@ namespace Netflix_Projekt_2sem.Pages
             }
 
             // Henter brugerens serier, som vedkommende gerne vil se
-            WantToWatch = _repository.GetSeriesByStatus(userId, "WantToWatch");
+            WantToWatch =  await GetSeriesByStatusAsync(userId, "WantToWatch");
 
             // Henter brugerens serier, som vedkommende er i gang med
-            Watching = _repository.GetSeriesByStatus(userId, "Watching");
+            Watching = await GetSeriesByStatusAsync(userId, "Watching");
 
             // Henter brugerens serier, som vedkommende har afsluttet
-            Watched = _repository.GetSeriesByStatus(userId, "Watched");
+            Watched = await GetSeriesByStatusAsync(userId, "Watched");
+        }
+
+        private async Task<List<Netflix_Projekt_2sem.Series>> GetSeriesByStatusAsync(
+            int userId, string status)
+        {
+            return await _context.Series
+                .Include(s => s.Tags)
+                .Where(s => _context.UserSeries.Any(us =>
+                    us.UserId == userId &&
+                    us.SeriesId == s.SeriesId &&
+                    us.Status == status))
+                .ToListAsync();
         }
     }
 }
