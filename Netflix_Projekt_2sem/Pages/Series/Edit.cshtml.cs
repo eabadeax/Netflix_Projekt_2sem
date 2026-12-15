@@ -65,6 +65,8 @@ namespace Netflix_Projekt_2sem.Pages.Series
             // Gemmer ændringerne i databasen.
             await _context.SaveChangesAsync();
 
+            TempData["SuccessMessage"] = "Serien er opdateret.";
+
             // Sender brugeren tilbage til serieoversigten.
             return RedirectToPage("Index");
         }

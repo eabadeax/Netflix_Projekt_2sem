@@ -41,12 +41,10 @@ namespace Netflix_Projekt_2sem.Pages.Series
             // Gemmer ændringerne i SQL-databasen.
             await _context.SaveChangesAsync();
 
+            TempData["SuccessMessage"] = "Serien er oprettet.";
+
             // Sender brugeren tilbage til oversigten over serier.
             return RedirectToPage("Index");
-
-            //hvad gør koden?= Opretter forbindelse til din ApplicationDbContext
-            //-Modtager oplysningerne fra formularen.- Tilføjer serien til Series-tabellen.
-            //- Gemmer serien i databasen. - Sender brugeren tilbage til serieoversigten.
         }
     }
 }

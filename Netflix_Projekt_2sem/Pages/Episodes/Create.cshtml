@@ -10,7 +10,8 @@
         <h1>Opret episode</h1>
 
         <!-- Formular til oprettelse af en episode -->
-        <form method="post">
+        <form method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <!-- Vælg hvilken sæson episoden skal tilhøre -->
             <div class="mb-3">
@@ -18,6 +19,7 @@
                 <select asp-for="Episode.SeasonId" class="form-select" asp-items="Model.SeasonOptions">
                     <option value="">Vælg en sæson</option>
                 </select>
+                <span asp-validation-for="Episode.SeasonId" class="text-danger"></span>
             </div>
 
             <!-- Indtast episodens nummer -->
@@ -26,6 +28,7 @@
                     Episodenummer
                 </label>
                 <input asp-for="Episode.EpisodeNumber" type="number" min="1" class="form-control" />
+                <span asp-validation-for="Episode.EpisodeNumber" class="text-danger"></span>
             </div>
 
             <!-- Indtast episodens titel -->
@@ -34,6 +37,7 @@
                     Titel
                 </label>
                 <input asp-for="Episode.Title" class="form-control" />
+                <span asp-validation-for="Episode.Title" class="text-danger"></span>
             </div>
 
             <!-- Indtast episodens beskrivelse -->
@@ -42,6 +46,7 @@
                     Beskrivelse
                 </label>
                 <textarea asp-for="Episode.Description" class="form-control"></textarea>
+                <span asp-validation-for="Episode.Description" class="text-danger"></span>
             </div>
 
             <!-- Knap til at gemme episoden -->

@@ -11,7 +11,8 @@
         <h1>Rediger serie</h1>
 
         <!-- Formular til at redigere seriens oplysninger -->
-        <form method="post">
+        <form method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <!-- Skjult felt, der holder styr på seriens ID -->
             <input type="hidden" asp-for="Series.SeriesId" />

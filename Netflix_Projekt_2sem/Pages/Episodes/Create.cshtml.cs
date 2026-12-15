@@ -63,11 +63,29 @@ namespace Netflix_Projekt_2sem.Pages.Episodes
                 return Page();
             }
 
+            // Kontrollerer om episodenummeret allerede findes i sæsonen
+            bool episodeExists = await _context.Episodes
+                .AnyAsync(e =>
+                    e.SeasonId == Episode.SeasonId &&
+                    e.EpisodeNumber == Episode.EpisodeNumber);
+
+            if (episodeExists)
+            {
+                ModelState.AddModelError("Episode.EpisodeNumber",
+                    "Denne episode findes allerede i sæsonen.");
+
+                await LoadSeasonOptionsAsync();
+
+                return Page();
+            }
+
             // Tilføjer den nye episode til databasen.
             _context.Episodes.Add(Episode);
 
             // Gemmer episoden i SQL-databasen.
             await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Episoden er oprettet.";
 
             // Sender admin tilbage til episodeoversigten.
             return RedirectToPage("Index");

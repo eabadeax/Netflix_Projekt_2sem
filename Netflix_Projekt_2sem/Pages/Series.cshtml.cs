@@ -39,7 +39,7 @@ public class SeriesModel : PageModel
     }
 
     // Modtager klikket på knappen "Tilføj til min watchlist"
-    public IActionResult OnPostAddToWatchlist(int seriesId)
+    public async Task<IActionResult> OnPostAddToWatchlist(int seriesId)
     {
         // Henter brugerens ID fra login-cookiens Claims
         string? userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -48,6 +48,14 @@ public class SeriesModel : PageModel
         if (!int.TryParse(userIdValue, out int userId))
         {
             return RedirectToPage("/Account/Login");
+        }
+
+        bool seriesExists = await _context.Series
+            .AnyAsync(s => s.SeriesId == seriesId);
+
+        if (!seriesExists)
+        {
+            return NotFound();
         }
 
         try

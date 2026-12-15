@@ -53,6 +53,8 @@ namespace Netflix_Projekt_2sem.Pages.Series
             // Gemmer sletningen i databasen.
             await _context.SaveChangesAsync();
 
+            TempData["SuccessMessage"] = "Serien er slettet.";
+
             // Sender admin tilbage til serieoversigten.
             return RedirectToPage("Index");
         }

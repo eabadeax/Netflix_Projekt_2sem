@@ -11,24 +11,28 @@
         <h1>Opret ny serie</h1>
 
         <!-- Formular til oprettelse af en serie -->
-        <form method="post">
+        <form method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <!-- Indtast seriens titel -->
             <div class="mb-3">
                 <label asp-for="Series.Title" class="form-label">Titel</label>
                 <input asp-for="Series.Title" class="form-control" />
+                <span asp-validation-for="Series.Title" class="text-danger"></span>
             </div>
 
             <!-- Indtast seriens beskrivelse -->
             <div class="mb-3">
                 <label asp-for="Series.Description" class="form-label">Beskrivelse</label>
                 <textarea asp-for="Series.Description" class="form-control"></textarea>
+                <span asp-validation-for="Series.Description" class="text-danger"></span>
             </div>
 
             <!-- Indtast seriens udgivelsesdato -->
             <div class="mb-3">
                 <label asp-for="Series.ReleaseYear" class="form-label">Udgivelsesdato</label>
                 <input asp-for="Series.ReleaseYear" type="date" class="form-control" />
+                <span asp-validation-for="Series.ReleaseYear" class="text-danger"></span>
             </div>
 
             <!-- Knap til at gemme serien -->

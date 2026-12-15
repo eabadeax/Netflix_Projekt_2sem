@@ -1,5 +1,4 @@
-﻿
-@page
+﻿@page
 @model Netflix_Projekt_2sem.Pages.Episodes.IndexModel
 
 @{
@@ -21,6 +20,13 @@
         </div>
     </div>
 </section>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="success-message">
+        @TempData["SuccessMessage"]
+    </div>
+}
 
 <!-- Gennemgår alle serier -->
 @foreach (var series in Model.SeriesList)
@@ -56,9 +62,7 @@
                     }
 
                     <!-- Link til at oprette en episode i denne sæson -->
-                    <a asp-page="Create"
-                       asp-route-seasonId="@season.SeasonId"
-                       class="main-button">
+                    <a asp-page="Create" asp-route-seasonId="@season.SeasonId" class="main-button">
                         Opret episode
                     </a>
                 </div>

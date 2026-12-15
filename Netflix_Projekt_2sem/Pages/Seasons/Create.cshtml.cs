@@ -63,11 +63,29 @@ namespace Netflix_Projekt_2sem.Pages.Seasons
                 return Page();
             }
 
+            // Kontrollerer om sæsonnummeret allerede findes på serien
+            bool seasonExists = await _context.Seasons
+                .AnyAsync(s =>
+                    s.SeriesId == Season.SeriesId &&
+                    s.SeasonNumber == Season.SeasonNumber);
+
+            if (seasonExists)
+            {
+                ModelState.AddModelError("Season.SeasonNumber",
+                    "Denne sæson findes allerede på serien.");
+
+                await LoadSeriesOptionsAsync();
+
+                return Page();
+            }
+
             // Tilføjer den nye sæson til databasen.
             _context.Seasons.Add(Season);
 
             // Gemmer sæsonen i SQL-databasen.
             await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Sæsonen er oprettet.";
 
             // Sender admin tilbage til oversigten over sæsoner.
             return RedirectToPage("Index");
@@ -84,9 +102,6 @@ namespace Netflix_Projekt_2sem.Pages.Seasons
                     Text = s.Title
                 })
                 .ToListAsync();
-        } 
-
-        //hvad gør denne kode?= henter alle serier, viser serier i drop down liste-
-        //kontrollere at den valgte serie findes - gemmer sæsonen med id og sæson nummer.
+        }
     }
 }

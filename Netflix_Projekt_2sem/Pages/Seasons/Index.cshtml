@@ -21,6 +21,14 @@
     </div>
 </section>
 
+   
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="success-message">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
 <!-- Gennemgår alle serier fra databasen -->
 @foreach (var series in Model.SeriesList)
 {
@@ -46,9 +54,7 @@
             }
 
             <!-- Link til at oprette en sæson til denne serie -->
-            <a asp-page="Create"
-               asp-route-seriesId="@series.SeriesId"
-               class="main-button">
+            <a asp-page="Create" asp-route-seriesId="@series.SeriesId" class="main-button">
                 Opret sæson
             </a>
         </div>

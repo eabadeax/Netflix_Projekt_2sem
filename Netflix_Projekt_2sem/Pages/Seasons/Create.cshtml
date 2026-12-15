@@ -10,7 +10,8 @@
         <h1>Opret sæson</h1>
 
         <!-- Formular til oprettelse af en sæson -->
-        <form method="post">
+        <form method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <!-- Viser hvilken serie sæsonen tilhører -->
             <div class="mb-3">
@@ -18,6 +19,7 @@
                 <select asp-for="Season.SeriesId" class="form-select" asp-items="Model.SeriesOptions">
                     <option value="">Vælg en serie</option>
                 </select>
+                <span asp-validation-for="Season.SeriesId" class="text-danger"></span>
             </div>
 
             <!-- Indtast sæsonens nummer -->
@@ -26,6 +28,7 @@
                     Sæsonnummer
                 </label>
                 <input asp-for="Season.SeasonNumber" type="number" min="1" class="form-control" />
+                <span asp-validation-for="Season.SeasonNumber" class="text-danger"></span>
             </div>
 
             <!-- Knap til at gemme sæsonen -->

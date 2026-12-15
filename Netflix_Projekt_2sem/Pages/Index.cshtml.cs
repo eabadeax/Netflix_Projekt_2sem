@@ -98,6 +98,15 @@ namespace Netflix_Projekt_2sem.Pages
                 return BadRequest();
             }
 
+            // Kontrollerer, om serien findes i databasen
+            bool seriesExists = await _context.Series
+                .AnyAsync(s => s.SeriesId == seriesId);
+
+            if (!seriesExists)
+            {
+                return NotFound();
+            }
+
             // Kontrollerer, om serien allerede findes på brugerens watchliste
             var userSeries = await _context.UserSeries
                 .FirstOrDefaultAsync(us =>

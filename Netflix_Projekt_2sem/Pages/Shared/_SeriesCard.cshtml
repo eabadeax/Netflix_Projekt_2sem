@@ -19,8 +19,13 @@
     <div class="series-info">
         <h3>@Model.Title</h3>
         <p>
+            @if (Model.Tags.Any())
+            {
             @string.Join(", ", Model.Tags.Select(t => t.Name))
-            · @Model.ReleaseYear.Year
+            <text> · </text>
+            }
+            
+            @Model.ReleaseYear.Year
         </p>
     </div>
     @* Knapper til at administrere seriens watchlist-status *@

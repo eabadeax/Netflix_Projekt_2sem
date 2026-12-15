@@ -1,5 +1,4 @@
-﻿
-@page
+﻿@page
 @model Netflix_Projekt_2sem.Pages.Series.IndexModel
 
 @{
@@ -24,7 +23,16 @@
             </a>
         </div>
     </div>
+
+
 </section>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="success-message">
+        @TempData["SuccessMessage"]
+    </div>
+}
 
 <!-- Viser alle serier fra databasen i en tabel -->
 <table class="table admin-table">
@@ -45,16 +53,12 @@
                 <td>@series.ReleaseYear.Year</td>
                 <td>
                     <!-- Link til redigering af den valgte serie -->
-                    <a asp-page="Edit"
-                       asp-route-id="@series.SeriesId"
-                       class="edit-button">
+                    <a asp-page="Edit" asp-route-id="@series.SeriesId" class="edit-button">
                         Rediger
                     </a>
 
                     <!-- Link til sletning af den valgte serie -->
-                    <a asp-page="Delete"
-                       asp-route-id="@series.SeriesId"
-                       class="delete-button">
+                    <a asp-page="Delete" asp-route-id="@series.SeriesId" class="delete-button">
                         Slet
                     </a>
                 </td>
