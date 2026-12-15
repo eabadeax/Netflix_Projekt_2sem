@@ -51,7 +51,7 @@ body {
   max-width: 600px;
 }
 
-.hero-label {
+.hero section .hero-label {
   color: #e50914;
   font-weight: bold;
   letter-spacing: 3px;
@@ -198,7 +198,7 @@ body {
 /* Samler watchlist-knapperne under hver serie */
 .watchlist-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
   padding: 12px;
 }
@@ -210,27 +210,11 @@ body {
 
 /* Udseende på watchlist-knapperne */
 .watchlist-actions button {
-  background-color: #333333;
-  color: white;
-  border: 1px solid #555555;
-  border-radius: 6px;
-  padding: 8px 12px;
-  font-size: 14px;
-  font-weight: 600;
+  width: 100%;
+  margin: 0;
+  border: none;
   cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-/* Rød farve, når brugeren holder musen over en knap */
-.watchlist-actions button:hover {
-  background-color: #e50914;
-  border-color: #e50914;
-}
-
-/* Synlig markering ved tastaturbetjening */
-.watchlist-actions button:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
+  padding: 10px;
 }
 
 /* Tilpasser knapperne til mindre skærme */
@@ -240,7 +224,6 @@ body {
     padding: 7px 9px;
   }
 }
-
 
 /* Login og registrering */
 
@@ -366,9 +349,30 @@ body {
   font-weight: bold;
 }
 
-.netflix-navbar .navbar-nav {
+.flixlist-navbar .navbar-nav {
   align-items: center;
   gap: 12px;
+}
+
+/* Footer */
+
+.flixlist-footer {
+    background-color: #141414;
+    border-top: 1px solid #444444;
+    color: #aaaaaa;
+    padding: 20px 0;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+.flixlist-footer a {
+    color: #aaaaaa;
+    text-decoration: none;
+}
+
+.flixlist-footer a:hover {
+    color: white;
 }
 
 /* Administration */
@@ -377,10 +381,6 @@ body {
   min-height: 220px;
   padding: 30px;
   margin-bottom: 30px;
-}
-
-.admin-hero .hero-label {
-  color: #e50914;
 }
 
 .admin-card {
@@ -488,7 +488,7 @@ body {
   transform: none;
 }
 
-.admin-list-caard .main-button {
+.admin-list-card .main-button {
   align-self: flex-start;
   margin-top: 15px;
 }

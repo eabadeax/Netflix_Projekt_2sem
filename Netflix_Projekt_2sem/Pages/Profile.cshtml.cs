@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
 
 namespace Netflix_Projekt_2sem.Pages
 {
     // Denne klasse håndterer logikken på brugerens profilside
+    [Authorize]
     public class Profile : PageModel
     {
         // Repository bruges til at hente brugerens serier fra SQL-databasen

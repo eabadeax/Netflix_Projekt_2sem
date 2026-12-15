@@ -12,17 +12,16 @@
 
         <h1>Administrer episoder</h1>
 
-        <p>Her kan du oprette, redigere og slette episoder.</p>
+        <p>Her kan du oprette og se episoder.</p>
 
         <div class="admin-actions">
             <a asp-page="/Admin/Index" class="genre-button">
                 Tilbage til forsiden
             </a>
-
-            </a>
         </div>
     </div>
 </section>
+
 <!-- Gennemgår alle serier -->
 @foreach (var series in Model.SeriesList)
 {

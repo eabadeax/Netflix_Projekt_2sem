@@ -47,7 +47,7 @@ public class SeriesModel : PageModel
         // Kontrollerer, om brugeren er logget ind
         if (!int.TryParse(userIdValue, out int userId))
         {
-            return RedirectToPage("/Login");
+            return RedirectToPage("/Account/Login");
         }
 
         try

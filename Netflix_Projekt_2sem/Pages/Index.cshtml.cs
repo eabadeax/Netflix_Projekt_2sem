@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -15,8 +14,11 @@ namespace Netflix_Projekt_2sem.Pages
 
         // Indeholder de forskellige serielister
         public List<Netflix_Projekt_2sem.Series> AllSeries { get; set; } = new();
+        public List<Netflix_Projekt_2sem.Series> PopularSeries { get; set; } = new();
         public List<Netflix_Projekt_2sem.Series> NewSeries { get; set; } = new();
         public List<Netflix_Projekt_2sem.Series> RecentlyAdded { get; set; } = new();
+        public List<string> Genres { get; set; } = new();
+        public Dictionary<int, string> WatchlistStatuses { get; set; } = new();
 
         // Modtager databaseforbindelsen
         public IndexModel(ApplicationDbContext context)
@@ -32,17 +34,48 @@ namespace Netflix_Projekt_2sem.Pages
                 .Include(s => s.Tags)
                 .ToListAsync();
 
-            // Henter nye serier med deres genrer
-            NewSeries = await _context.Series
-                .Include(s => s.Tags)
+            // Sorterer serier efter udgivelsesdato
+            NewSeries = AllSeries
                 .OrderByDescending(s => s.ReleaseYear)
-                .ToListAsync();
+                .Take(4)
+                .ToList();
 
-            // Henter senest tilføjede serier med deres genrer
-            RecentlyAdded = await _context.Series
-                .Include(s => s.Tags)
+            // Sorterer serier efter senest oprettede ID
+            RecentlyAdded = AllSeries
                 .OrderByDescending(s => s.SeriesId)
-                .ToListAsync();
+                .Take(4)
+                .ToList();
+
+            Genres = AllSeries
+                .SelectMany(s => s.Tags)
+                .Select(t => t.Name)
+                .Distinct()
+                .OrderBy(name => name)
+                .ToList();
+
+            // Sorterer serier efter antallet af brugere med serien på deres watchlist
+            PopularSeries = await _context.Series
+            .Include(s => s.Tags)
+            .OrderByDescending(s => _context.UserSeries
+            .Where(us => us.SeriesId == s.SeriesId)
+            .Select(us => us.UserId)
+            .Distinct()
+            .Count())
+            .ThenBy(s => s.SeriesId)
+            .Take(4)
+            .ToListAsync();
+
+            // Henter den aktuelle brugers watchlist-statusser
+            string? userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (int.TryParse(userIdValue, out int userId))
+            {
+                WatchlistStatuses = await _context.UserSeries
+                    .Where(us => us.UserId == userId)
+                    .ToDictionaryAsync(us => us.SeriesId, us => us.Status);
+            }
+
+            ViewData["WatchlistStatuses"] = WatchlistStatuses;
         }
 
         // Tilføjer en serie til watchlisten eller ændrer dens status
@@ -54,7 +87,7 @@ namespace Netflix_Projekt_2sem.Pages
             // Kontrollerer, at brugeren er logget ind
             if (!int.TryParse(userIdValue, out int userId))
             {
-                return RedirectToPage("/Login");
+                return RedirectToPage("/Account/Login");
             }
 
             // Tillader kun de tre statusser, som databasen understøtter
@@ -83,41 +116,19 @@ namespace Netflix_Projekt_2sem.Pages
 
                 _context.UserSeries.Add(userSeries);
             }
+            else if (userSeries.Status == status)
+            {
+                // Fjerner serien, hvis brugeren klikker på den aktive status
+                _context.UserSeries.Remove(userSeries);
+            }
             else
             {
-                // Opdaterer status, hvis serien allerede findes
+                // Ændrer seriens status
                 userSeries.Status = status;
             }
 
             // Gemmer ændringen i databasen
             await _context.SaveChangesAsync();
-
-            return RedirectToPage();
-        }
-
-        // Fjerner en serie fra brugerens watchliste
-        public async Task<IActionResult> OnPostRemoveFromWatchlistAsync(int seriesId)
-        {
-            // Henter brugerens ID fra login-cookiens Claims
-            string? userIdValue = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-            // Kontrollerer, at brugeren er logget ind
-            if (!int.TryParse(userIdValue, out int userId))
-            {
-                return RedirectToPage("/Login");
-            }
-
-            // Finder serien på den aktuelle brugers watchliste
-            var userSeries = await _context.UserSeries
-                .FirstOrDefaultAsync(us =>
-                    us.UserId == userId && us.SeriesId == seriesId);
-
-            // Fjerner posten, hvis den findes
-            if (userSeries != null)
-            {
-                _context.UserSeries.Remove(userSeries);
-                await _context.SaveChangesAsync();
-            }
 
             return RedirectToPage();
         }

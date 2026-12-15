@@ -1,9 +1,9 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Netflix_Projekt_2sem</title>
+    <title>@ViewData["Title"] - FLIXLIST</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -21,13 +21,24 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-page="/Index">Hjem</a>
+                            <a class="nav-link" asp-area="" asp-page="/Index">
+                            Hjem
+                            </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-page="/Privacy">Privatlivspolitik</a>
+                         <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Series">
+                            Alle serier
+                            </a>
                         </li>
+
                         @if (User.Identity?.IsAuthenticated == true)
                         {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-page="/Profile">
+                                    Min profil
+                                </a>
+                            </li>
+
                             <li class="nav-item account-nav">
                                 <span class="nav-link">
                                     Hej, @User.Identity.Name
@@ -35,25 +46,22 @@
                             </li>
 
                             <li class="nav-item">
-                                <form method="post" asp-page="/Account/Logout" asp-area="">
-                                    <button type="submit" class="main-button">Log ud</button>
+                                <form method="post" asp-page="/Account/Logout">
+                                    <button type="submit" class="main-button">
+                                        Log ud
+                                    </button>
                                 </form>
                             </li> 
                         }
                         else
                         {
                             <li class="nav-item account-nav">
-                                <a class="main-button" asp-page="/Account/Login">Login</a>
+                                <a class="main-button" asp-page="/Account/Login">
+                                    Login
+                                </a>
                             </li>   
                         }
                     </ul>
-                    <!-- Link til den indloggede brugers profil -->
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-page="/Profile">
-                            Min profil
-                        </a>
-                    </li>
-
                 </div>
             </div>
         </nav>
@@ -64,9 +72,10 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="flixlist-footer">
         <div class="container">
-            &copy; 2026 - Netflix_Projekt_2sem - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            &copy; 2026 FLIXLIST - 
+            <a asp-page="/Privacy">Privacy</a>
         </div>
     </footer>
 
