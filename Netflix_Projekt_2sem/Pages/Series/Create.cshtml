@@ -35,6 +35,16 @@
                 <span asp-validation-for="Series.ReleaseYear" class="text-danger"></span>
             </div>
 
+            <div class="mb-3">
+                <label asp-for="Series.Image" class="form-label">
+                    Billedsti
+                </label>
+
+                <input asp-for="Series.Image" class="form-control" placeholder="/images/posters/serie.jpg" />
+
+                <span asp-validation-for="Series.Image" class="text-danger"></span>
+            </div>
+
             <!-- Knap til at gemme serien -->
             <button type="submit" class="main-button">Opret serie</button>
 

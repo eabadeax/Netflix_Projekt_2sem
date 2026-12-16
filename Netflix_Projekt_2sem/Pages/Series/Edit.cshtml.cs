@@ -61,6 +61,7 @@ namespace Netflix_Projekt_2sem.Pages.Series
             existingSeries.Title = Series.Title;
             existingSeries.Description = Series.Description;
             existingSeries.ReleaseYear = Series.ReleaseYear;
+            existingSeries.Image = Series.Image;
 
             // Gemmer ændringerne i databasen.
             await _context.SaveChangesAsync();

@@ -1,0 +1,97 @@
+@page "{id:int}"
+@model Netflix_Projekt_2sem.Pages.Series.DetailsModel
+
+@{
+    ViewData["Title"] = Model.Series.Title;
+}
+
+<a asp-page="/Series" class="genre-button">
+    Tilbage til alle serier
+</a>
+
+<section class="hero-section details-hero">
+
+    <div class="details-poster poster-red">
+        @if (!string.IsNullOrWhiteSpace(Model.Series.Image))
+        {
+            <img src="@Model.Series.Image" alt="@Model.Series.Title" />
+        }
+    </div>
+
+    <div class="details-info">
+
+        <p class="hero-label">SERIEOPLYSNINGER</p>
+
+        <h1>@Model.Series.Title</h1>
+
+        <p>
+            @Model.Series.ReleaseYear.Year
+
+            @if (Model.Series.Tags.Any())
+            {
+                <text> · </text>
+                @string.Join(", ", Model.Series.Tags.Select(t => t.Name))
+            }
+        </p>
+
+        <p>@Model.Series.Description</p>
+
+        <p>
+            @Model.Series.Seasons.Count sæsoner ·
+            @Model.Series.Seasons.Sum(s => s.Episodes.Count) episoder
+        </p>
+
+    </div>
+
+</section>
+
+<section class="series-section">
+
+    <h2>Sæsoner og episoder</h2>
+
+    <p class="section-description">
+        Se alle sæsoner og episoder i serien.
+    </p>
+
+    @if (!Model.Series.Seasons.Any())
+    {
+        <p>Der er endnu ikke tilføjet nogen sæsoner.</p>
+    }
+    else
+    {
+        @foreach (var season in Model.Series.Seasons
+            .OrderBy(s => s.SeasonNumber))
+        {
+            <details class="season-details">
+
+                <summary>
+                    Sæson @season.SeasonNumber
+                    (@season.Episodes.Count episoder)
+                </summary>
+
+                @if (!season.Episodes.Any())
+                {
+                    <p>Der er endnu ikke tilføjet nogen episoder.</p>
+                }
+                else
+                {
+                    @foreach (var episode in season.Episodes
+                        .OrderBy(e => e.EpisodeNumber))
+                    {
+                        <div class="episode-card">
+
+                            <h4>
+                                Episode @episode.EpisodeNumber –
+                                @episode.Title
+                            </h4>
+
+                            <p>@episode.Description</p>
+
+                        </div>
+                    }
+                }
+
+            </details>
+        }
+    }
+</section>

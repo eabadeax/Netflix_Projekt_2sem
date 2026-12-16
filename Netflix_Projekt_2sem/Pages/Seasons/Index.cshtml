@@ -42,7 +42,7 @@
             @if (series.Seasons.Any())
             {
                 <ul class="admin-list">
-                    @foreach (var season in series.Seasons)
+                    @foreach (var season in series.Seasons.OrderBy(s => s.SeasonNumber))
                     {
                         <li>Sæson @season.SeasonNumber</li>
                     }
