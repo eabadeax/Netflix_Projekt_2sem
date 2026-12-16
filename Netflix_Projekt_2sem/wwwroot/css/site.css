@@ -106,7 +106,7 @@ body {
 
 .series-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 20px;
 }
 
@@ -201,36 +201,6 @@ body {
 
   .poster {
     height: 180px;
-  }
-}
-
-/* Samler watchlist-knapperne under hver serie */
-.watchlist-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-}
-
-/* Fjerner standardafstand omkring formularerne */
-.watchlist-actions form {
-  margin: 0;
-}
-
-/* Udseende på watchlist-knapperne */
-.watchlist-actions button {
-  width: 100%;
-  margin: 0;
-  border: none;
-  cursor: pointer;
-  padding: 10px;
-}
-
-/* Tilpasser knapperne til mindre skærme */
-@media (max-width: 600px) {
-  .watchlist-actions button {
-    font-size: 12px;
-    padding: 7px 9px;
   }
 }
 
@@ -710,4 +680,41 @@ body {
 .episode-card p {
     color: #aaaaaa;
     margin-bottom: 0;
+}
+
+.series-status {
+    color: #aaaaaa;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* Watchlist på seriesiden */
+
+.details-watchlist {
+    margin-top: 25px;
+    max-width: 350px;
+}
+
+.details-watchlist label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.details-watchlist .form-select {
+    background-color: #333333;
+    color: white;
+    border: 1px solid #555555;
+    padding: 12px;
+}
+
+.details-watchlist .main-button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+}
+
+.profile-section {
+    margin-top: 35px;
+    margin-bottom: 35px;
 }

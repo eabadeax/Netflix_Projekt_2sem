@@ -41,9 +41,54 @@
             @Model.Series.Seasons.Sum(s => s.Episodes.Count) episoder
         </p>
 
-    </div>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form method="post" asp-page-handler="UpdateStatus" asp-route-id="@Model.Series.SeriesId"
+                  class="details-watchlist">
 
+                <label for="status">Min watchlist</label>
+
+                <select id="status" name="status" class="form-select">
+
+                    <option value="None" selected="@(Model.CurrentStatus == "None")">
+                        Ikke på min liste
+                    </option>
+
+                    <option value="WantToWatch" selected="@(Model.CurrentStatus == "WantToWatch")">
+                        Vil se
+                    </option>
+
+                    <option value="Watching" selected="@(Model.CurrentStatus == "Watching")">
+                        Ser i øjeblikket
+                    </option>
+
+                    <option value="Watched" selected="@(Model.CurrentStatus == "Watched")">
+                        Har set
+                    </option>
+
+                </select>
+
+                <button type="submit" class="main-button">
+                    Gem status
+                </button>
+
+            </form>
+        }
+        else
+        {
+            <a asp-page="/Account/Login" class="main-button">
+                Log ind for at tilføje serien
+            </a>
+        }
+    </div>
 </section>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="success-message">
+        @TempData["SuccessMessage"]
+    </div>
+}
 
 <section class="series-section">
 

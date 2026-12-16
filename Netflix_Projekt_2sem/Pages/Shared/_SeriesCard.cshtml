@@ -9,8 +9,6 @@
     {
         watchlistStatuses.TryGetValue(Model.SeriesId, out currentStatus);
     }
-
-    string? currentPage = ViewContext.RouteData.Values["page"]?.ToString();
 }
 
 <div class="series-card">
@@ -33,47 +31,31 @@
             @Model.ReleaseYear.Year
         </p>
 
+        @if (User.Identity?.IsAuthenticated == true && watchlistStatuses != null)
+        {
+            <p class="series-status">
+                @switch (currentStatus)
+                {
+                    case "WantToWatch":
+                        <text>Vil se</text>
+                        break;
+
+                    case "Watching":
+                        <text>Ser i øjeblikket</text>
+                        break;
+
+                    case "Watched":
+                        <text>Har set</text>
+                        break;
+
+                    default:
+                        <text>Ikke på din liste</text>
+                        break;
+                }
+            </p>
+        }
         <a asp-page="/Series/Details" asp-route-id="@Model.SeriesId" class="details-button">
             Se detaljer
         </a>
     </div>
-    @* Knapper til at administrere seriens watchlist-status *@
-    @if (User.Identity?.IsAuthenticated == true)
-    {
-        <div class="watchlist-actions">
-
-            @* Tilføjer serien til listen Vil se *@
-            <form method="post" asp-page="/Index" asp-page-handler="SetStatus">
-                <input type="hidden" name="seriesId" value="@Model.SeriesId" />
-                <input type="hidden" name="status" value="WantToWatch" />
-                <input type="hidden" name="returnPage" value="@currentPage" />
-                <button type="submit"
-                        class="watchlist-button @(currentStatus == "WantToWatch" ? "main-button" : "genre-button")">
-                    Vil se
-                </button>
-            </form>
-
-            @* Ændrer status til Ser i øjeblikket *@
-            <form method="post" asp-page="/Index" asp-page-handler="SetStatus">
-                <input type="hidden" name="seriesId" value="@Model.SeriesId" />
-                <input type="hidden" name="status" value="Watching" />
-                <input type="hidden" name="returnPage" value="@currentPage" />
-                <button type="submit"
-                        class="watchlist-button @(currentStatus == "Watching" ? "main-button" : "genre-button")">
-                    Ser i øjeblikket
-                </button>
-            </form>
-
-            @* Ændrer status til Har set *@
-            <form method="post" asp-page="/Index" asp-page-handler="SetStatus">
-                <input type="hidden" name="seriesId" value="@Model.SeriesId" />
-                <input type="hidden" name="status" value="Watched" />
-                <input type="hidden" name="returnPage" value="@currentPage" />
-                <button type="submit"
-                        class="watchlist-button @(currentStatus == "Watched" ? "main-button" : "genre-button")">
-                    Har set
-                </button>
-            </form>
-        </div>
-    }
 </div>
